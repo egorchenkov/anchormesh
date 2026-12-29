@@ -1,491 +1,380 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anchormesh — Self-hosted SD-WAN для распределённых площадок</title>
-  <meta name="description" content="Anchormesh объединяет целые филиалы и отдельные серверы на вашей инфраструктуре. Вы решаете, кто видит внутренние сервисы. Если одна опора выйдет из строя, Anchormesh переключит трафик на доступный резерв.">
-  <meta property="og:title" content="Anchormesh — Self-hosted SD-WAN для распределённых площадок">
-  <meta property="og:description" content="Anchormesh объединяет целые филиалы и отдельные серверы на вашей инфраструктуре. Вы решаете, кто видит внутренние сервисы. Если одна опора выйдет из строя, Anchormesh переключит трафик на доступный резерв.">
+  <title>AnchorMesh — Self-hosted SD-WAN для распределённых площадок</title>
+  <meta name="description" content="AnchorMesh объединяет целые филиалы и отдельные серверы на вашей инфраструктуре. Вы решаете, кто видит внутренние сервисы. Если одна опора выйдет из строя, AnchorMesh переключит трафик на доступный резерв.">
+  <meta property="og:title" content="AnchorMesh — Self-hosted SD-WAN для распределённых площадок">
+  <meta property="og:description" content="AnchorMesh объединяет целые филиалы и отдельные серверы на вашей инфраструктуре. Вы решаете, кто видит внутренние сервисы. Если одна опора выйдет из строя, AnchorMesh переключит трафик на доступный резерв.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Anchormesh">
+  <meta property="og:site_name" content="AnchorMesh">
   <meta property="og:url" content="https://egorchenkov.github.io/anchormesh/ru/">
   <meta property="og:image" content="https://egorchenkov.github.io/anchormesh/og.svg">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#f4f1e8">
   <link rel="canonical" href="https://egorchenkov.github.io/anchormesh/ru/">
   <link rel="alternate" hreflang="en" href="https://egorchenkov.github.io/anchormesh/">
   <link rel="alternate" hreflang="ru" href="https://egorchenkov.github.io/anchormesh/ru/">
   <link rel="alternate" hreflang="x-default" href="https://egorchenkov.github.io/anchormesh/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
-  <nav class="nav">
+  <a class="skip-link" href="#content">К содержанию</a>
+  <header class="site-header">
     <div class="wrap nav-inner">
-      <a class="brand" href="../">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/>
-            <path d="M7.7 7.2l2.8 7.6M16.3 7.2l-2.8 7.6M8 6h8"/>
-          </svg>
-        </span>
-        <span>Anchormesh</span>
-      </a>
-      <div class="nav-links">
-        <a class="hide-mobile" href="#how">Как работает</a>
-        <a class="hide-mobile" href="#architecture">Архитектура</a>
-        <a class="hide-mobile" href="#use-cases">Сценарии</a>
-        <a class="hide-mobile" href="#features">Возможности</a>
-        <a class="hide-mobile" href="#sdwan">Управление</a>
-        <a class="hide-mobile" href="#engineering">Для инженеров</a>
-        <a class="hide-mobile" href="#start">Быстрый старт</a>
-        <a class="hide-mobile" href="https://github.com/egorchenkov/anchormesh">GitHub</a>
-        <a class="lang" href="../" title="English version"><strong>RU</strong> <span>/ EN</span></a>
-      </div>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">Self-hosted SD-WAN</div>
-        <h1>Офисы, склады и серверы в одной частной сети</h1>
-        <p class="lead">Anchormesh объединяет целые филиалы и отдельные серверы на вашей инфраструктуре. Вы решаете, кто видит внутренние сервисы. Если одна опора выйдет из строя, Anchormesh переключит трафик на доступный резерв.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#how">Схема установки</a>
-          <a class="btn btn-secondary" href="#architecture">Прямой канал</a>
-        </div>
-        <div class="meta">
-          <div><strong>WireGuard</strong> в основе</div>
-          <div><strong>Равноправные опоры</strong>, без единого хаба</div>
-          <div><strong>Linux и OpenWrt</strong> на площадках</div>
-        </div>
-      </div>
-      <div class="hero-card">
-        <div class="diagram-wrap">
-          <svg viewBox="0 0 760 450" role="img" aria-label="Офис и склад напрямую, сервер через опоры, отдельный вход по SSH">
-            <path d="M130 65L130 249 380 65 630 249 630 65 M130 65L380 249 630 65 M130 249H630 M380 65V249 M130 65L630 249 M630 65L130 249" stroke="#9bbfb9" stroke-width="3" fill="none"/><path d="M130 65V12H380V65" stroke="#0f766e" stroke-width="5" fill="none"/><path d="M630 384H12V65H32" stroke="#967042" stroke-width="3" stroke-dasharray="8 6" fill="none"/><rect x="24" y="31" width="212" height="68" rx="15" fill="#fff" stroke="#86b8af"/>
-            <text x="130" y="72" text-anchor="middle" font-size="21" font-weight="600" fill="#173f39">Офис</text><rect x="274" y="31" width="212" height="68" rx="15" fill="#fff" stroke="#86b8af"/>
-            <text x="380" y="72" text-anchor="middle" font-size="21" font-weight="600" fill="#173f39">Склад</text><rect x="524" y="31" width="212" height="68" rx="15" fill="#fff" stroke="#86b8af"/>
-            <text x="630" y="72" text-anchor="middle" font-size="21" font-weight="600" fill="#173f39">Сервер</text><rect x="24" y="215" width="212" height="68" rx="15" fill="#11675f" stroke="#86b8af"/>
-            <text x="130" y="256" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">Опора 1</text><rect x="274" y="215" width="212" height="68" rx="15" fill="#11675f" stroke="#86b8af"/>
-            <text x="380" y="256" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">Опора 2</text><rect x="524" y="215" width="212" height="68" rx="15" fill="#11675f" stroke="#86b8af"/>
-            <text x="630" y="256" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">Опора 3</text><rect x="524" y="350" width="212" height="68" rx="15" fill="#fff" stroke="#86b8af"/>
-            <text x="630" y="391" text-anchor="middle" font-size="21" font-weight="600" fill="#173f39">Инженер</text><text x="240" y="366" text-anchor="middle" font-size="21" fill="#76552b">Отдельный вход по SSH</text></svg>
-        </div>
-        <div class="diagram-caption">Офис и склад связаны напрямую. Три опоры дают резерв и связывают площадки с отдельным сервером. У инженера свой вход по SSH.</div>
-      </div>
+      <a class="brand" href="./" lang="en"><img class="brand-mark" src="../favicon.svg" alt="" width="32" height="32">AnchorMesh</a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#pilot">Пилот</a>
+        <a href="#how">Установка</a>
+        <a href="#engineering">Масштаб</a>
+        <a href="#start">Демо</a>
+      </nav>
+      <a class="lang" href="../" hreflang="en" lang="en">English</a>
     </div>
   </header>
 
-  <section id="why">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">Почему Anchormesh</div>
-        <h2>Как сохранить связь с офисом</h2>
-        <p>Например, склад обращается к учётной системе в офисе. У них есть прямой канал и резерв через ваши серверы связи — опоры. Сотрудники пользуются привычным адресом при смене пути.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="17" r="2"/><path d="M8 7h8M7.5 8.5l3 5M16.5 8.5l-3 5"/></svg>
+  <main id="content" tabindex="-1">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">SD-WAN на своей инфраструктуре</p>
+          <h1>Частная сеть для ваших филиалов</h1>
+          <p class="lead">Объедините офисы, склады и отдельные серверы на своей инфраструктуре. При отказе сервера связи AnchorMesh переключит трафик на резервный, если он доступен обеим площадкам.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pilot">Что проверить на пилоте</a>
+            <a class="text-action" href="#how">Установка и демо <span aria-hidden="true">↓</span></a>
           </div>
-          <h3>Напрямую между площадками</h3>
-          <p>Для пары локальных сетей IPv4 можно задействовать уже настроенный туннель WireGuard. Пока он отвечает, данные идут напрямую, минуя опоры.</p>
         </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-5"/></svg>
+        <figure class="route-map">
+          <div class="map-title">Доступ склада к учётной системе</div>
+          <div class="scenario" role="group" aria-label="Пример переключения">
+            <input type="radio" name="route" id="normal" checked>
+            <label for="normal">Обе опоры работают</label>
+            <input type="radio" name="route" id="outage">
+            <label for="outage">Отказ опоры 1</label>
           </div>
-          <h3>Резерв у разных провайдеров</h3>
-          <p>Разместите опоры в разных сетях. Добавляйте новые по токену из того же дистрибутива. Для каждой нужны свои адрес и ключи.</p>
-        </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h10v6H4zM14 10h3l3 3v3h-6v-6z"/><circle cx="8" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>
+          <div class="network" aria-hidden="true">
+            <svg viewBox="0 0 400 200" fill="none" stroke="currentColor" stroke-width="2">
+              <path class="primary" d="M56 78 V38 H344 V78"/>
+              <path class="reserve" d="M56 122 V162 H344 V122"/>
+              <g stroke-linejoin="round">
+                <path d="M31 118V94L56 81L81 94V118Z M42 118V99H70V118 M42 106H70 M42 112H70"/>
+                <path d="M326 118V80H351V118 M351 95H364V118H320 M334 89H338 M342 89H346 M334 97H338 M342 97H346 M335 118V106H342V118"/>
+              </g>
+            </svg>
+            <span class="primary">Опора 1</span>
+            <span class="reserve">Опора 2</span>
+            <b>Склад</b><b>Офис</b>
           </div>
-          <h3>Если сеть ограничивает UDP</h3>
-          <p>Для связи площадки с опорой можно настроить WireGuard внутри защищённого WebSocket (WSS) через TCP 443. Это помогает, если сеть пропускает WSS. Универсальной защиты от блокировок нет.</p>
-        </div>
+          <figcaption>
+            <span class="before">Склад работает с системой в офисе через опору 1. Вторая опора — ваш резервный сервер связи.</span>
+            <span class="after">Связь со складом восстанавливается через опору 2. При переключении возможен перерыв.</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
-  </section>
 
-  <section id="how" class="band">
-    <div class="wrap how-grid">
-      <div>
+    <section id="use-cases">
+      <div class="wrap">
         <div class="section-head">
-          <div class="kicker">Как работает</div>
-          <h2>Как развернуть сеть</h2>
-          <p>Выберите один способ установки опор. Администратор может развернуть готовую конфигурацию по SSH или собрать сеть по токенам. Ниже показан второй вариант, проверенный в контейнерах.</p>
+          <h2>Что вам нужно связать?</h2>
+          <p>Начните с сервиса, к которому нужен доступ с другой площадки.</p>
         </div>
-        <div class="steps">
-          <div class="step">
-            <div class="step-n">1</div>
-            <div>
+        <div class="use-case-list">
+          <div class="use-case">
+            <h3>Доступ филиалов к общим системам</h3>
+            <p>Соедините офисы, магазины и склады через их шлюзы, чтобы сотрудники могли пользоваться учётной системой или другими общими сервисами. Адреса устройств сохраняются. У каждой площадки должна быть своя непересекающаяся подсеть.</p>
+          </div>
+          <div class="use-case">
+            <h3>Только сервер, без подсети</h3>
+            <p>Подключите Linux-сервер мониторинга как отдельного участника. Он получит внутренний адрес. Сеть за ним останется за пределами маршрутов AnchorMesh.</p>
+          </div>
+          <div class="use-case">
+            <h3>Удалённая поддержка</h3>
+            <p>Инженер с Linux-компьютера может проверить основной и запасной входы на роутер и открыть SSH-сеанс. Ключи и каналы доступа готовятся отдельно.</p>
+          </div>
+          <div class="use-case">
+            <h3>Новый филиал или провайдер</h3>
+            <p>Добавьте шлюз по токену. При смене провайдера сначала подключите новую опору и проверьте связь, затем выведите старую на обслуживание.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pilot" class="pilot">
+      <div class="wrap cta">
+        <div>
+          <h2>Стоит ли подключать остальные филиалы?</h2>
+          <p>Для пилота выберите две площадки и один сервис. Согласуйте с его владельцем допустимую длительность перерыва.</p>
+          <ol class="criteria">
+            <li>Доступ<p>Со склада открывается учётная система. Закрытая для склада сеть остаётся недоступной.</p></li>
+            <li>Отказ опоры<p>На стенде отключите активную опору. Проверьте, успеет ли склад провести операцию в пределах согласованного времени.</p></li>
+            <li>Возврат<p>Верните опору в работу. Повторите операцию со склада и проверьте, что ограничения доступа сохранились.</p></li>
+          </ol>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#start">Посмотреть демо</a>
+          <a class="btn btn-secondary" href="#how">Требования к установке</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Как сохранить связь с офисом</h2>
+          <p>Например, склад обращается к учётной системе в офисе. У них есть прямой канал и резерв через ваши серверы связи — опоры. Сотрудники пользуются привычным адресом при смене пути.</p>
+        </div>
+        <div class="text-columns">
+          <div class="text-block">
+            <h3>Напрямую между площадками</h3>
+            <p>Для пары локальных сетей IPv4 можно задействовать уже настроенный туннель WireGuard. Пока он отвечает, данные идут напрямую, минуя опоры.</p>
+          </div>
+          <div class="text-block">
+            <h3>Резерв у разных провайдеров</h3>
+            <p>Разместите опоры в разных сетях. Добавляйте новые по токену из того же дистрибутива. Для каждой нужны свои адрес и ключи.</p>
+          </div>
+          <div class="text-block">
+            <h3>Если сеть ограничивает UDP</h3>
+            <p>Для связи площадки с опорой можно настроить WireGuard внутри защищённого WebSocket (WSS) через TCP 443. Это помогает, если сеть пропускает WSS. Универсальной защиты от блокировок нет.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="band">
+      <div class="wrap how-grid">
+        <div>
+          <div class="section-head">
+            <h2>Установка AnchorMesh</h2>
+            <p>Выберите один способ установки опор. Администратор может развернуть готовую конфигурацию по SSH или собрать сеть по токенам. Ниже показан второй вариант, проверенный в контейнерах.</p>
+            <p><a href="#downloads">Пакеты OpenWrt</a> · <a href="#start">Демо в Docker</a></p>
+          </div>
+          <ol class="steps">
+            <li class="step">
               <h3>Поднимите опоры</h3>
               <p>Для Debian или Ubuntu на amd64 подготовьте два файла по <code>artifacts.json</code>. Без отдельной доски наблюдения запустите <code>bin/install-anchor</code> с <code>--no-board</code>. Для первой опоры укажите <code>--init</code>, для каждой следующей используйте <code>--join</code> с новым токеном. Проверьте результат и подтвердите установку из нового SSH-сеанса.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-n">2</div>
-            <div>
+            </li>
+            <li class="step">
               <h3>Подключите сеть или узел</h3>
               <p>Выдайте на опоре временный токен площадки. Для шлюза укажите подсеть, для отдельного узла оставьте список пустым. Установите агент Linux или пакет OpenWrt, выполните <code>join</code> и запустите службу. На отдельном сервере до запуска настройте пересылку пакетов по инструкции в README.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-n">3</div>
-            <div>
+            </li>
+            <li class="step">
               <h3>Откройте нужные направления</h3>
               <p>Задайте правила между группами участников. Проверьте маршрут и доступ к сервису, затем испытайте резерв. Изменения сети на площадке подтвердите из новой сессии до срабатывания таймера отката.</p>
+            </li>
+          </ol>
+        </div>
+        <figure class="failover">
+          <h3>Если одна опора недоступна</h3>
+          <dl class="failover-routes">
+            <div>
+              <dt>До отказа</dt>
+              <dd><span>Площадка А</span><span aria-hidden="true">↔</span><strong>Опора 1</strong><span aria-hidden="true">↔</span><span>Площадка Б</span></dd>
             </div>
+            <div>
+              <dt>После отказа</dt>
+              <dd><span>Площадка А</span><span aria-hidden="true">↔</span><strong>Опора 2</strong><span aria-hidden="true">↔</span><span>Площадка Б</span></dd>
+            </div>
+          </dl>
+          <figcaption>Babel выбирает маршрут через работающую опору. При переключении возможна короткая пауза.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="wrap how-grid">
+        <div>
+          <div class="section-head">
+              <h2>Когда трафик идёт напрямую</h2>
+            <p>Администратор готовит туннель и включает прямую связь на обеих площадках для одной пары подсетей. Нужны объявленные сети IPv4 и маршрутизация Babel с отдельной таблицей.</p>
+          </div>
+          <ul class="feature-list">
+            <li><span><strong>Выбор пути.</strong> Агент проверяет ответ через туннель. Скорость и задержку двух путей он не сравнивает.</span></li>
+            <li><span><strong>Переключение.</strong> Первый пропуск ответа отключает прямой маршрут. Если есть путь через опоры, он подхватывает трафик.</span></li>
+            <li><span><strong>Возврат.</strong> После восьми секунд успешных проверок трафик снова идёт напрямую.</span></li>
+            <li><span><strong>Доступ.</strong> Оба пути соблюдают последние полученные правила. Разрешённая пара может продолжать работать напрямую, даже если опоры недоступны.</span></li>
+          </ul>
+        </div>
+        <aside class="plane-list">
+          <h3>Что за что отвечает</h3>
+          <dl>
+            <div><dt>На опорах</dt><dd>Участники сети, WireGuard через UDP или WSS, маршрутизация Babel.</dd></div>
+            <div><dt>Между площадками</dt><dd>Прямой туннель с ручным или автоматическим выбором маршрута по проверкам доступности.</dd></div>
+            <div><dt>У администратора</dt><dd>Отдельные ключи и каналы. Вступление в сеть само по себе прав управления не даёт.</dd></div>
+            <div><dt>При сбое изменений</dt><dd>Локальная защита сверяет идентификатор загрузки и учитывает каждое изменение. Таймер возвращает неподтверждённые настройки.</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Что контролирует ваша ИТ-команда</h2>
+          <p>Команды AnchorMesh управляют составом сети, маршрутами и доступом. Система плагинов позволяет расширять установку.</p>
+        </div>
+        <div class="split">
+          <div class="text-block">
+            <h3>Сеть и надёжность</h3>
+            <ul class="feature-list">
+              <li>Равноправные опоры на своих Linux-серверах или VPS. Если вы включили список доверия, добавьте в него каждую новую опору после проверки. Максимум 64 опоры.</li>
+              <li>Агенты Linux и OpenWrt следят за доступностью путей. Babel выбирает маршрут для каждой сети.</li>
+              <li>WireGuard по UDP или через WSS до опоры. Настройки размера пакетов MTU и MSS для разных каналов.</li>
+              <li>Закрытый по умолчанию доступ между площадками. Правила по меткам участников действуют на уровне адресов, без выбора портов.</li>
+              <li>Если вы не подтвердите изменения в срок, опора восстановит правила фильтра и настройки SSH. У агента площадки свой таймер для сетевых настроек.</li>
+            </ul>
+          </div>
+          <div class="text-block">
+            <h3>Эксплуатация и управление</h3>
+            <ul class="feature-list">
+              <li>Выдача временных токенов, изменение адресов и подсетей, отзыв доступа участников и смена ключей.</li>
+              <li><span>Состояние участников, отчёты площадок, маршруты и журналы. <a href="#engineering">Как проверить связь</a></span></li>
+              <li>Проверка совместимости версий перед поэтапным обновлением.</li>
+              <li>Резервное копирование и восстановление состояния узла. Выход из сети и удаление установки.</li>
+              <li>При развёртывании по SSH доступны дополнительные проверки, мониторинг и сторожевой таймер.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note">
+          <strong>Статус проекта:</strong> AnchorMesh в активной разработке. Демо на одной машине и контейнерные тесты покрывают базовые сценарии вступления и отказоустойчивости. Перед продакшеном изучите <a href="https://github.com/egorchenkov/anchormesh/blob/main/README.ru.md">README</a> и <a href="https://github.com/egorchenkov/anchormesh/blob/main/CONTRACT.md">контракт</a>.
+        </div>
+      </div>
+    </section>
+
+    <section id="sdwan">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Как сохранить доступ к удалённому оборудованию</h2>
+          <p>Участие в сети само по себе не даёт прав администратора. Для обслуживания Linux и OpenWrt можно отдельно настроить независимый вход с рабочего места инженера.</p>
+        </div>
+        <div class="text-columns">
+          <div class="text-block">
+            <h3>Подготовьте два входа</h3>
+            <p>На Linux нужны Python 3 и OpenSSH. Настройте SSH на устройстве, закрепите ключи хостов и укажите в профиле основной и резервный пути с разными зависимостями.</p>
+          </div>
+          <div class="text-block">
+            <h3>Проверьте резерв</h3>
+            <p>Команда management check проверяет входы. Команда guard требует два работающих пути к тому же устройству без общих зависимостей по данным профиля.</p>
+          </div>
+          <div class="text-block">
+            <h3>Подтвердите изменения</h3>
+            <p>Команда connect открывает новый сеанс. Проверьте доступ и трафик перед подтверждением. Если сессия оборвалась, команда не повторяется автоматически.</p>
           </div>
         </div>
       </div>
-      <div class="card">
-        <div class="kicker">Отказоустойчивость</div>
-        <h3 style="margin-top:0;margin-bottom:14px;">Как работает резерв</h3>
-        <div class="diagram-wrap">
-          <svg viewBox="0 0 700 360" role="img" aria-label="Схема переключения трафика с отказавшей опоры на рабочую">
-            <defs>
-              <style>
-                .lbl-b{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:#172321}
-                .lbl-s{font:12px Inter,Segoe UI,Arial,sans-serif;fill:#5f706d}
-                .good{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:#0f766e}
-                .bad{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:#a15a1a}
-              </style>
-              <marker id="rag" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0f766e"/></marker>
-              <marker id="rar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d9a06a"/></marker>
-            </defs>
-            <rect x="0" y="0" width="700" height="360" rx="18" fill="#fbfefd"/>
-            <text class="lbl-b" x="175" y="38" text-anchor="middle">До отказа</text>
-            <text class="lbl-b" x="525" y="38" text-anchor="middle">Опора отказала</text>
-            <line x1="350" y1="20" x2="350" y2="330" stroke="#dbe7e4" stroke-dasharray="5 5"/>
+    </section>
 
-            <rect x="55" y="70" width="100" height="54" rx="12" fill="#fff" stroke="#cfe0db"/>
-            <text class="lbl-b" x="105" y="102" text-anchor="middle">Площадка A</text>
-            <rect x="195" y="70" width="100" height="54" rx="12" fill="#fff" stroke="#cfe0db"/>
-            <text class="lbl-b" x="245" y="102" text-anchor="middle">Площадка B</text>
-            <rect x="130" y="210" width="90" height="54" rx="12" fill="#e9f7f4" stroke="#8fcac0"/>
-            <text class="lbl-b" x="175" y="236" text-anchor="middle">опора 1</text>
-            <text class="good" x="175" y="254" text-anchor="middle">активна</text>
-            <rect x="30" y="250" width="80" height="46" rx="10" fill="#f7fbfa" stroke="#d7e2de"/>
-            <text class="lbl-s" x="70" y="277" text-anchor="middle">опора 2</text>
-            <path d="M105 124 L155 210" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#rag)"/>
-            <path d="M245 124 L195 210" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#rag)"/>
-            <path d="M120 124 L80 250" fill="none" stroke="#c7d8d4" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <path d="M230 124 L95 252" fill="none" stroke="#c7d8d4" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <text class="good" x="175" y="322" text-anchor="middle">трафик идёт</text>
-
-            <rect x="405" y="70" width="100" height="54" rx="12" fill="#fff" stroke="#cfe0db"/>
-            <text class="lbl-b" x="455" y="102" text-anchor="middle">Площадка A</text>
-            <rect x="545" y="70" width="100" height="54" rx="12" fill="#fff" stroke="#cfe0db"/>
-            <text class="lbl-b" x="595" y="102" text-anchor="middle">Площадка B</text>
-            <rect x="480" y="210" width="90" height="54" rx="12" fill="#fbf1ea" stroke="#e7c7b0"/>
-            <text class="lbl-b" x="525" y="236" text-anchor="middle">опора 1</text>
-            <text class="bad" x="525" y="254" text-anchor="middle">не работает</text>
-            <rect x="610" y="250" width="80" height="46" rx="10" fill="#e9f7f4" stroke="#8fcac0"/>
-            <text class="lbl-b" x="650" y="272" text-anchor="middle">опора 2</text>
-            <text class="good" x="650" y="288" text-anchor="middle">активна</text>
-            <path d="M455 124 L505 210" fill="none" stroke="#e0b088" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#rar)"/>
-            <path d="M595 124 L545 210" fill="none" stroke="#e0b088" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#rar)"/>
-            <path d="M470 124 L632 250" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#rag)"/>
-            <path d="M580 124 L640 250" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#rag)"/>
-            <text class="good" x="545" y="322" text-anchor="middle">автопереключение</text>
-          </svg>
-        </div>
-        <p class="diagram-caption">При потере опоры протокол маршрутизации Babel ищет доступный путь через другую. Во время переключения возможна краткая пауза.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="architecture">
-    <div class="wrap how-grid">
-      <div>
+    <section id="engineering">
+      <div class="wrap">
         <div class="section-head">
-          <div class="kicker">Архитектура</div>
-          <h2>Когда трафик идёт напрямую</h2>
-          <p>Администратор готовит туннель и включает прямую связь на обеих площадках для одной пары подсетей. Нужны объявленные сети IPv4 и маршрутизация Babel с отдельной таблицей.</p>
+          <h2>Как растёт сеть при открытии филиалов</h2>
+          <p>Если все площадки подключены к трём опорам, для нового филиала нужны всего три туннеля. При прямой связи каждой пары площадок пришлось бы добавить по туннелю к каждому действующему филиалу.</p>
         </div>
-        <ul class="feature-list">
-          <li><span><strong>Выбор пути.</strong> Агент проверяет ответ через туннель. Скорость и задержку двух путей он не сравнивает.</span></li>
-          <li><span><strong>Переключение.</strong> Первый пропуск ответа отключает прямой маршрут. Если есть путь через опоры, он подхватывает трафик.</span></li>
-          <li><span><strong>Возврат.</strong> После восьми секунд успешных проверок трафик снова идёт напрямую.</span></li>
-          <li><span><strong>Доступ.</strong> Оба пути соблюдают последние полученные правила. Разрешённая пара может продолжать работать напрямую, даже если опоры недоступны.</span></li>
-        </ul>
+        <div class="engineering-grid">
+          <div class="text-block">
+            <table class="tunnel-count">
+              <caption>Сколько туннелей потребуется</caption>
+              <thead><tr><th scope="col">Площадок</th><th scope="col">Full mesh</th><th scope="col">AnchorMesh</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">10</th><td>45</td><td>33</td></tr>
+                <tr><th scope="row">50</th><td>1 225</td><td>153</td></tr>
+                <tr><th scope="row">100</th><td>4 950</td><td>303</td></tr>
+                <tr><th scope="row">500</th><td>124 750</td><td>1 503</td></tr>
+                <tr><th scope="row">1 000</th><td>499 500</td><td>3 003</td></tr>
+              </tbody>
+            </table>
+            <p>Для 100 площадок это 300 туннелей до опор и ещё 3 между самими опорами. Прямые каналы между отдельными площадками считаются дополнительно.</p>
+            <div class="note"><strong>Это расчёт топологии.</strong> Нагрузочные испытания на сотнях и тысячах площадок ещё предстоят. На пилоте измерьте нагрузку на опоры, объём трафика, число маршрутов и время восстановления связи при отказе.</div>
+          </div>
+          <div class="faq">
+            <h3>Связь, маршруты и диагностика</h3>
+            <details>
+              <summary>Что делать, если провайдер блокирует WireGuard по UDP?</summary>
+              <p>Администратор может направить WireGuard через защищённый WebSocket (WSS) по TCP 443. Адреса площадок и правила маршрутизации сохраняются. Опора должна поддерживать WSS, а сеть между площадкой и опорой — пропускать его. Автоматического перехода с UDP на WSS нет.</p>
+            </details>
+            <details>
+              <summary>Как сеть выбирает маршрут?</summary>
+              <p>По умолчанию площадки объявляют разрешённые подсети через Babel (RFC 8966, реализация <code>babeld</code>). Для каждой подсети Babel выбирает путь по метрике. Администратор может задать стоимость пути через опору. При отказе маршрута Babel переключается на доступный резерв.</p>
+              <p>Для пары подсетей можно настроить <a href="#architecture">прямой туннель</a>. Пока он проходит проверки, он имеет приоритет даже при более быстром пути через опоры.</p>
+            </details>
+            <details>
+              <summary>Может ли ответ вернуться через другую опору?</summary>
+              <p>Да. Это асимметричная маршрутизация. Например, запрос со склада идёт через первую опору, а ответ из офиса — через вторую. В режиме Babel у каждого звена свой интерфейс WireGuard. На площадке проверка обратного пути работает в режиме <code>rp_filter=2</code> (loose).</p>
+              <p>Опоры пропускают транзит между разрешёнными парами в обе стороны без учёта состояния соединения. Принимающая площадка проверяет, кто вправе начать соединение, и отслеживает его состояние. Синхронизация conntrack между опорами не нужна.</p>
+            </details>
+            <details>
+              <summary>Туннель поднят, но сервис недоступен. Что проверить?</summary>
+              <p>Успешное рукопожатие WireGuard ещё не означает, что крупные пакеты проходят.</p>
+              <ol>
+                <li>На обеих площадках посмотрите участников и выбранный путь в <code>anchormesh status</code> и <code>anchormesh site show</code>.</li>
+                <li>Сверьте рукопожатие и счётчики в <code>wg show</code>, маршруты во всех таблицах в <code>ip route show table all proto babel</code> и доступ в <code>anchormesh policy show</code>.</li>
+                <li>На опорах с поддержкой пробы <code>anchormesh flow</code> проверяет передачу 64 КиБ в каждую сторону между площадкой и опорой. Если передача зависает, проверьте MTU и MSS.</li>
+                <li>Проверьте сам сервис с удалённой площадки. Сравните <code>anchormesh logs</code> и захваты <code>tcpdump</code> на обоих концах, чтобы увидеть, где теряется запрос или ответ.</li>
+              </ol>
+            </details>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <div class="kicker">Внутри mesh</div>
-        <h3 style="margin-top:0;margin-bottom:14px;">Связь, управление и восстановление</h3>
-        <div class="diagram-wrap">
-          <svg viewBox="0 0 700 380" role="img" aria-label="Схема архитектуры: core, direct, management и recovery вокруг двух площадок и опор">
-            <defs>
-              <style>
-                .lbl-b{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:#172321}
-                .lbl-s{font:12px Inter,Segoe UI,Arial,sans-serif;fill:#5f706d}
-                .pill{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:#0f5f59}
-              </style>
-            </defs>
-            <rect x="0" y="0" width="700" height="380" rx="18" fill="#fbfefd"/>
-            <rect x="40" y="40" width="140" height="64" rx="14" fill="#ffffff" stroke="#cfe0db"/>
-            <text class="lbl-b" x="110" y="65" text-anchor="middle">Площадка A</text>
-            <text class="lbl-s" x="110" y="86" text-anchor="middle">агент · LAN</text>
-            <rect x="520" y="40" width="140" height="64" rx="14" fill="#ffffff" stroke="#cfe0db"/>
-            <text class="lbl-b" x="590" y="65" text-anchor="middle">Площадка B</text>
-            <text class="lbl-s" x="590" y="86" text-anchor="middle">агент · LAN</text>
+    </section>
 
-            <rect x="215" y="36" width="270" height="72" rx="16" fill="#e9f7f4" stroke="#8fcac0"/>
-            <text class="lbl-b" x="350" y="62" text-anchor="middle">Плоскость Core</text>
-            <text class="lbl-s" x="350" y="82" text-anchor="middle">равные опоры · состав · Babel</text>
-            <text class="pill" x="350" y="99" text-anchor="middle">WireGuard / WSS / UDP</text>
-            <path d="M180 72 L215 72" stroke="#7fa9a3" stroke-width="2"/>
-            <path d="M520 72 L485 72" stroke="#7fa9a3" stroke-width="2"/>
-
-            <rect x="40" y="168" width="620" height="70" rx="16" fill="#ffffff" stroke="#d7e2de"/>
-            <text class="lbl-b" x="60" y="194">Плоскость Direct</text>
-            <text class="lbl-s" x="60" y="216">дополнительный туннель между площадками с выбором по пробам</text>
-            <rect x="500" y="183" width="140" height="40" rx="10" fill="#f3faf8" stroke="#d7e8e3"/>
-            <text class="pill" x="570" y="208" text-anchor="middle">off · manual · auto</text>
-
-            <rect x="40" y="256" width="300" height="94" rx="16" fill="#ffffff" stroke="#d7e2de"/>
-            <text class="lbl-b" x="60" y="282">Плоскость Management</text>
-            <text class="lbl-s" x="60" y="304">отдельные ключи, независимые каналы,</text>
-            <text class="lbl-s" x="60" y="324">без автоматического доверия от сети</text>
-
-            <rect x="360" y="256" width="300" height="94" rx="16" fill="#ffffff" stroke="#d7e2de"/>
-            <text class="lbl-b" x="380" y="282">Плоскость Recovery</text>
-            <text class="lbl-s" x="380" y="304">таймер отката, boot ID, локальный guard,</text>
-            <text class="lbl-s" x="380" y="324">один владелец каждого изменения</text>
-          </svg>
-        </div>
-        <p class="diagram-caption">Прямое соединение и независимый доступ администратора подключаются по необходимости.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="use-cases">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">Сценарии применения</div>
-        <h2>Что можно подключить</h2>
-        <p>В одной сети могут работать целые филиалы, отдельные машины и рабочие места администраторов.</p>
-      </div>
-      <div class="grid-2">
-        <div class="card use-case">
-          <div class="tag">Филиальная сеть</div>
-          <h3>Соедините офисы и филиалы</h3>
-          <p>Подключите офис, магазины и склад через их шлюзы. Устройства сохраняют свои адреса. Для каждой площадки выберите непересекающиеся подсети.</p>
-        </div>
-        <div class="card use-case">
-          <div class="tag">Отдельный узел</div>
-          <h3>Только сервер, без подсети</h3>
-          <p>Подключите Linux-сервер мониторинга как отдельного участника. Он получит внутренний адрес. Сеть за ним останется за пределами маршрутов Anchormesh.</p>
-        </div>
-        <div class="card use-case">
-          <div class="tag">Управление</div>
-          <h3>Удалённая поддержка</h3>
-          <p>Инженер с Linux-компьютера может проверить основной и запасной входы на роутер и открыть SSH-сеанс. Ключи и каналы доступа готовятся отдельно.</p>
-        </div>
-        <div class="card use-case">
-          <div class="tag">Расширение</div>
-          <h3>Новый филиал или провайдер</h3>
-          <p>Добавьте шлюз по токену. При смене провайдера сначала подключите новую опору и проверьте связь, затем выведите старую на обслуживание.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="features" class="band">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">Внутри продукта</div>
-        <h2>Что контролирует ваша ИТ-команда</h2>
-        <p>Команды Anchormesh управляют составом сети, маршрутами и доступом. Система плагинов позволяет расширять установку.</p>
-      </div>
-      <div class="split">
-        <div class="card">
-          <h3>Сеть и надёжность</h3>
-          <ul class="feature-list">
-            <li>Равноправные опоры на своих Linux-серверах или VPS. Если вы включили список доверия, добавьте в него каждую новую опору после проверки. Максимум 64 опоры.</li>
-            <li>Агенты Linux и OpenWrt следят за доступностью путей. Babel выбирает маршрут для каждой сети.</li>
-            <li>WireGuard по UDP или через WSS до опоры. Настройки размера пакетов MTU и MSS для разных каналов.</li>
-            <li>Закрытый по умолчанию доступ между площадками. Правила по меткам участников действуют на уровне адресов, без выбора портов.</li>
-            <li>Если вы не подтвердите изменения в срок, опора восстановит правила фильтра и настройки SSH. У агента площадки свой таймер для сетевых настроек.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Эксплуатация и управление</h3>
-          <ul class="feature-list">
-            <li>Выдача временных токенов, изменение адресов и подсетей, отзыв доступа участников и смена ключей.</li>
-            <li><span>Состояние участников, отчёты площадок, маршруты и журналы. <a href="#engineering">Как проверить связь</a></span></li>
-            <li>Проверка совместимости версий перед поэтапным обновлением.</li>
-            <li>Резервное копирование и восстановление состояния узла. Выход из сети и удаление установки.</li>
-            <li>При развёртывании по SSH доступны дополнительные проверки, мониторинг и сторожевой таймер.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note">
-        <strong>Статус проекта:</strong> Anchormesh в активной разработке. Демо на одной машине и контейнерные тесты покрывают базовые сценарии вступления и отказоустойчивости. Перед продакшеном изучите <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/README.ru.md">README</a> и <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/CONTRACT.md">контракт</a>.
-      </div>
-    </div>
-  </section>
-
-  <section id="sdwan">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">Управление</div>
-        <h2>Как сохранить доступ к удалённому оборудованию</h2>
-        <p>Участие в сети само по себе не даёт прав администратора. Для обслуживания Linux и OpenWrt можно отдельно настроить независимый вход с рабочего места инженера.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Подготовьте два входа</h3>
-          <p>На Linux нужны Python 3 и OpenSSH. Настройте SSH на устройстве, закрепите ключи хостов и укажите в профиле основной и резервный пути с разными зависимостями.</p>
-        </div>
-        <div class="card">
-          <h3>Проверьте резерв</h3>
-          <p>Команда management check проверяет входы. Команда guard требует два работающих пути к тому же устройству без общих зависимостей по данным профиля.</p>
-        </div>
-        <div class="card">
-          <h3>Подтвердите изменения</h3>
-          <p>Команда connect открывает новый сеанс. Проверьте доступ и трафик перед подтверждением. Если сессия оборвалась, команда не повторяется автоматически.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="engineering">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">Для инженеров</div>
-        <h2>Как растёт сеть при открытии филиалов</h2>
-        <p>Если все площадки подключены к трём опорам, для нового филиала нужны всего три туннеля. При прямой связи каждой пары площадок пришлось бы добавить по туннелю к каждому действующему филиалу.</p>
-      </div>
-      <div class="how-grid">
-        <div class="card">
-          <table>
-            <caption>Сколько туннелей потребуется</caption>
-            <thead><tr><th scope="col">Площадок</th><th scope="col">Full mesh</th><th scope="col">Anchormesh</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">10</th><td>45</td><td>33</td></tr>
-              <tr><th scope="row">50</th><td>1 225</td><td>153</td></tr>
-              <tr><th scope="row">100</th><td>4 950</td><td>303</td></tr>
-              <tr><th scope="row">500</th><td>124 750</td><td>1 503</td></tr>
-              <tr><th scope="row">1 000</th><td>499 500</td><td>3 003</td></tr>
-            </tbody>
-          </table>
-          <p>Для 100 площадок это 300 туннелей до опор и ещё 3 между самими опорами. Прямые каналы между отдельными площадками считаются дополнительно.</p>
-          <div class="note"><strong>Это расчёт топологии.</strong> Нагрузочные испытания на сотнях и тысячах площадок ещё предстоят. На пилоте измерьте нагрузку на опоры, объём трафика, число маршрутов и время восстановления связи при отказе.</div>
-        </div>
-        <div class="card">
-          <h3>Связь, маршруты и диагностика</h3>
-          <details>
-            <summary>Что делать, если провайдер блокирует WireGuard по UDP?</summary>
-            <p>Администратор может направить WireGuard через защищённый WebSocket (WSS) по TCP 443. Адреса площадок и правила маршрутизации сохраняются. Опора должна поддерживать WSS, а сеть между площадкой и опорой — пропускать его. Автоматического перехода с UDP на WSS нет.</p>
-          </details>
-          <details>
-            <summary>Как сеть выбирает маршрут?</summary>
-            <p>По умолчанию площадки объявляют разрешённые подсети через Babel (RFC 8966, реализация <code>babeld</code>). Для каждой подсети Babel выбирает путь по метрике. Администратор может задать стоимость пути через опору. При отказе маршрута Babel переключается на доступный резерв.</p>
-            <p>Для пары подсетей можно настроить <a href="#architecture">прямой туннель</a>. Пока он проходит проверки, он имеет приоритет даже при более быстром пути через опоры.</p>
-          </details>
-          <details>
-            <summary>Может ли ответ вернуться через другую опору?</summary>
-            <p>Да. Это асимметричная маршрутизация. Например, запрос со склада идёт через первую опору, а ответ из офиса — через вторую. В режиме Babel у каждого звена свой интерфейс WireGuard. На площадке проверка обратного пути работает в режиме <code>rp_filter=2</code> (loose).</p>
-            <p>Опоры пропускают транзит между разрешёнными парами в обе стороны без учёта состояния соединения. Принимающая площадка проверяет, кто вправе начать соединение, и отслеживает его состояние. Синхронизация conntrack между опорами не нужна.</p>
-          </details>
-          <details>
-            <summary>Туннель поднят, но сервис недоступен. Что проверить?</summary>
-            <p>Успешное рукопожатие WireGuard ещё не означает, что крупные пакеты проходят.</p>
-            <ol>
-              <li>На обеих площадках посмотрите участников и выбранный путь в <code>anchormesh status</code> и <code>anchormesh site show</code>.</li>
-              <li>Сверьте рукопожатие и счётчики в <code>wg show</code>, маршруты во всех таблицах в <code>ip route show table all proto babel</code> и доступ в <code>anchormesh policy show</code>.</li>
-              <li>На опорах с поддержкой пробы <code>anchormesh flow</code> проверяет передачу 64 КиБ в каждую сторону между площадкой и опорой. Если передача зависает, проверьте MTU и MSS.</li>
-              <li>Проверьте сам сервис с удалённой площадки. Сравните <code>anchormesh logs</code> и захваты <code>tcpdump</code> на обоих концах, чтобы увидеть, где теряется запрос или ответ.</li>
-            </ol>
-          </details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="downloads">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">Anchormesh 0.13.0</div>
-        <h2>Пакеты для OpenWrt</h2>
-        <p>Выберите пакет для своего роутера и перед установкой сверьте его контрольную сумму SHA-256.</p>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-secondary" href="https://github.com/egorchenkov/anchormesh/releases/download/0.13.0/anchormesh_0.13.0-r1_all.ipk">OpenWrt 24.10 · IPK</a>
-        <a class="btn btn-secondary" href="https://github.com/egorchenkov/anchormesh/releases/download/0.13.0/anchormesh-0.13.0-r1.apk">OpenWrt 25.12 · APK</a>
-        <a href="https://github.com/egorchenkov/anchormesh/releases/download/0.13.0/SHA256SUMS">SHA256SUMS</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="start" class="band">
-    <div class="wrap start-grid">
-      <div>
+    <section id="downloads" class="downloads">
+      <div class="wrap download-grid">
         <div class="section-head">
-          <div class="kicker">Быстрый старт</div>
-          <h2>Испытайте отказ опоры в демо</h2>
-          <p>Демо на Linux с Docker поднимает две площадки и две опоры, отключает одну опору и проверяет восстановление связи. Это минимальный пример резервирования.</p>
+          <h2>Пакеты для OpenWrt</h2>
+          <p class="release-label">Выпуск 0.13.0</p>
+          <p>Выберите пакет для своего роутера и перед установкой сверьте его контрольную сумму SHA-256.</p>
         </div>
-        <ul class="start-notes">
-          <li>Для первой сборки нужен интернет. Сам тест проходит в изолированных сетях.</li>
-          <li>Проверьте подключение по токену и автоматическое переключение.</li>
-          <li><span>Перед внедрением изучите <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/README.ru.md">README</a> и <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/CONTRACT.md">контракт</a>.</span></li>
-        </ul>
+        <div class="package-links">
+          <a href="https://github.com/egorchenkov/anchormesh/releases/download/0.13.0/anchormesh_0.13.0-r1_all.ipk">OpenWrt 24.10 · IPK</a>
+          <a href="https://github.com/egorchenkov/anchormesh/releases/download/0.13.0/anchormesh-0.13.0-r1.apk">OpenWrt 25.12 · APK</a>
+          <a href="https://github.com/egorchenkov/anchormesh/releases/download/0.13.0/SHA256SUMS">SHA256SUMS</a>
+        </div>
       </div>
-      <div class="terminal">
-        <div class="term-top" aria-hidden="true"><span></span><span></span><span></span><em>bash</em></div>
-        <pre><code><span class="c">$ </span>git clone --branch 0.13.0 --single-branch https://github.com/egorchenkov/anchormesh.git
-<span class="c">$ </span>cd anchormesh
-<span class="c">$ </span>demo/anchormesh-demo test</code></pre>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <div class="wrap">
-      <div class="cta">
+    <section id="start" class="band">
+      <div class="wrap start-grid">
         <div>
-          <h2>Начните с пилота</h2>
-          <p>Выберите две площадки и один важный сервис. Проверьте доступ, переключение на резерв и возврат перед подключением остальных филиалов.</p>
+          <div class="section-head">
+              <h2>Испытайте отказ опоры в демо</h2>
+            <p>Демо на Linux с Docker поднимает две площадки и две опоры, отключает одну опору и проверяет восстановление связи. Это минимальный пример резервирования.</p>
+          </div>
+          <ul class="start-notes">
+            <li><a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/demo/README.md">Руководство по запуску демо</a></li>
+            <li>Для первой сборки нужен интернет. Сам тест проходит в изолированных сетях.</li>
+            <li>Проверьте подключение по токену и автоматическое переключение.</li>
+            <li><span>Перед внедрением изучите <a href="https://github.com/egorchenkov/anchormesh/blob/main/README.ru.md">README</a> и <a href="https://github.com/egorchenkov/anchormesh/blob/main/CONTRACT.md">контракт</a>.</span></li>
+          </ul>
         </div>
-        <div class="hero-actions" style="margin:0;">
-          <a class="btn btn-primary" href="https://github.com/egorchenkov/anchormesh">Открыть репозиторий</a>
-          <a class="btn btn-secondary" href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/demo/README.md">Запустить демо</a>
+        <div class="terminal">
+          <div class="term-top" aria-hidden="true">bash</div>
+          <pre><code><span class="c">$ </span>git clone --branch 0.13.0 --single-branch https://github.com/egorchenkov/anchormesh.git
+  <span class="c">$ </span>cd anchormesh
+  <span class="c">$ </span>demo/anchormesh-demo test</code></pre>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+  </main>
 
   <footer class="footer">
     <div class="wrap footer-inner">
       <div>
-        <div class="brand" style="margin-bottom:10px;">
-          <span class="brand-mark" aria-hidden="true" style="width:30px;height:30px;border-radius:9px;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.7 7.2l2.8 7.6M16.3 7.2l-2.8 7.6M8 6h8"/></svg>
-          </span>
-          <span>Anchormesh</span>
-        </div>
+        <div class="brand" lang="en"><img class="brand-mark" src="../favicon.svg" alt="" width="32" height="32">AnchorMesh</div>
         <div>Self-hosted SD-WAN для распределённых площадок. Лицензия Apache-2.0.</div>
         <div>Проект разработан на платформе <a href="https://generalbrain.com/"><strong>GeneralBrain.com</strong></a>.</div>
       </div>
       <div class="small-links">
         <a href="https://github.com/egorchenkov/anchormesh">GitHub</a>
-        <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/README.ru.md">Документация</a>
-        <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/CONTRACT.md">Контракт</a>
-        <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/MANAGEMENT.md">Управление</a>
-        <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/THREAT-MODEL.md">Модель угроз</a>
+        <a href="https://github.com/egorchenkov/anchormesh/blob/main/README.ru.md">Документация</a>
+        <a href="https://github.com/egorchenkov/anchormesh/blob/main/CONTRACT.md">Контракт</a>
+        <a href="https://github.com/egorchenkov/anchormesh/blob/main/MANAGEMENT.md">Управление</a>
+        <a href="https://github.com/egorchenkov/anchormesh/blob/main/THREAT-MODEL.md">Модель угроз</a>
         <a href="../">English</a>
       </div>
     </div>

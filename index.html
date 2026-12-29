@@ -1,494 +1,380 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anchormesh — Self-hosted SD-WAN for distributed sites</title>
-  <meta name="description" content="Anchormesh connects entire branches and individual servers on infrastructure you control. You decide who can reach internal services. If an anchor fails, Anchormesh moves traffic to an available backup route.">
-  <meta property="og:title" content="Anchormesh — Self-hosted SD-WAN for distributed sites">
-  <meta property="og:description" content="Anchormesh connects entire branches and individual servers on infrastructure you control. You decide who can reach internal services. If an anchor fails, Anchormesh moves traffic to an available backup route.">
+  <title>AnchorMesh — Self-hosted SD-WAN for distributed sites</title>
+  <meta name="description" content="AnchorMesh connects entire branches and individual servers on infrastructure you control. You decide who can reach internal services. If an anchor fails, AnchorMesh moves traffic to an available backup route.">
+  <meta property="og:title" content="AnchorMesh — Self-hosted SD-WAN for distributed sites">
+  <meta property="og:description" content="AnchorMesh connects entire branches and individual servers on infrastructure you control. You decide who can reach internal services. If an anchor fails, AnchorMesh moves traffic to an available backup route.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Anchormesh">
+  <meta property="og:site_name" content="AnchorMesh">
   <meta property="og:url" content="https://egorchenkov.github.io/anchormesh/">
   <meta property="og:image" content="https://egorchenkov.github.io/anchormesh/og.svg">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#f4f1e8">
   <link rel="canonical" href="https://egorchenkov.github.io/anchormesh/">
   <link rel="alternate" hreflang="en" href="https://egorchenkov.github.io/anchormesh/">
   <link rel="alternate" hreflang="ru" href="https://egorchenkov.github.io/anchormesh/ru/">
   <link rel="alternate" hreflang="x-default" href="https://egorchenkov.github.io/anchormesh/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <nav class="nav">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
     <div class="wrap nav-inner">
-      <a class="brand" href="./">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/>
-            <path d="M7.7 7.2l2.8 7.6M16.3 7.2l-2.8 7.6M8 6h8"/>
-          </svg>
-        </span>
-        <span>Anchormesh</span>
-      </a>
-      <div class="nav-links">
-        <a class="hide-mobile" href="#how">How it works</a>
-        <a class="hide-mobile" href="#architecture">Architecture</a>
-        <a class="hide-mobile" href="#use-cases">Use cases</a>
-        <a class="hide-mobile" href="#features">Features</a>
-        <a class="hide-mobile" href="#sdwan">Management</a>
-        <a class="hide-mobile" href="#engineering">For engineers</a>
-        <a class="hide-mobile" href="#start">Quick start</a>
-        <a class="hide-mobile" href="https://github.com/egorchenkov/anchormesh">GitHub</a>
-        <a class="lang" href="ru/" title="Русская версия"><strong>EN</strong> <span>/ RU</span></a>
-      </div>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">Self-hosted SD-WAN</div>
-        <h1>One private network for offices, warehouses and servers</h1>
-        <p class="lead">Anchormesh connects entire branches and individual servers on infrastructure you control. You decide who can reach internal services. If an anchor fails, Anchormesh moves traffic to an available backup route.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#how">Deployment guide</a>
-          <a class="btn btn-secondary" href="#architecture">Direct links</a>
-        </div>
-        <div class="meta">
-          <div><strong>WireGuard</strong> data plane</div>
-          <div><strong>Equal anchors</strong>, no single hub</div>
-          <div><strong>Linux &amp; OpenWrt</strong> sites</div>
-        </div>
-      </div>
-      <div class="hero-card">
-        <div class="diagram-wrap">
-          <svg viewBox="0 0 760 450" role="img" aria-label="Direct office to warehouse link, server via anchors, separate SSH access">
-            <path d="M130 65L130 249 380 65 630 249 630 65 M130 65L380 249 630 65 M130 249H630 M380 65V249 M130 65L630 249 M630 65L130 249" stroke="#9bbfb9" stroke-width="3" fill="none"/><path d="M130 65V12H380V65" stroke="#0f766e" stroke-width="5" fill="none"/><path d="M630 384H12V65H32" stroke="#967042" stroke-width="3" stroke-dasharray="8 6" fill="none"/><rect x="24" y="31" width="212" height="68" rx="15" fill="#fff" stroke="#86b8af"/>
-            <text x="130" y="72" text-anchor="middle" font-size="21" font-weight="600" fill="#173f39">Office</text><rect x="274" y="31" width="212" height="68" rx="15" fill="#fff" stroke="#86b8af"/>
-            <text x="380" y="72" text-anchor="middle" font-size="21" font-weight="600" fill="#173f39">Warehouse</text><rect x="524" y="31" width="212" height="68" rx="15" fill="#fff" stroke="#86b8af"/>
-            <text x="630" y="72" text-anchor="middle" font-size="21" font-weight="600" fill="#173f39">Server</text><rect x="24" y="215" width="212" height="68" rx="15" fill="#11675f" stroke="#86b8af"/>
-            <text x="130" y="256" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">Anchor 1</text><rect x="274" y="215" width="212" height="68" rx="15" fill="#11675f" stroke="#86b8af"/>
-            <text x="380" y="256" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">Anchor 2</text><rect x="524" y="215" width="212" height="68" rx="15" fill="#11675f" stroke="#86b8af"/>
-            <text x="630" y="256" text-anchor="middle" font-size="21" font-weight="600" fill="#fff">Anchor 3</text><rect x="524" y="350" width="212" height="68" rx="15" fill="#fff" stroke="#86b8af"/>
-            <text x="630" y="391" text-anchor="middle" font-size="21" font-weight="600" fill="#173f39">Engineer</text><text x="240" y="366" text-anchor="middle" font-size="21" fill="#76552b">Independent SSH access</text></svg>
-        </div>
-        <div class="diagram-caption">Office and warehouse have a direct link. Three anchors provide backup and connect a standalone server. The engineer has separate SSH access.</div>
-      </div>
+      <a class="brand" href="./" lang="en"><img class="brand-mark" src="favicon.svg" alt="" width="32" height="32">AnchorMesh</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#pilot">Pilot</a>
+        <a href="#how">Deploy</a>
+        <a href="#engineering">Scaling</a>
+        <a href="#start">Demo</a>
+      </nav>
+      <a class="lang" href="ru/" hreflang="ru" lang="ru">Русский</a>
     </div>
   </header>
-  <section id="why">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">Why Anchormesh</div>
-        <h2>Keep branches connected</h2>
-        <p>Suppose a warehouse uses an inventory system at headquarters. The sites have a direct link and a backup through relay servers you operate, called anchors. Staff keep using the same address when the route changes.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="17" r="2"/><path d="M8 7h8M7.5 8.5l3 5M16.5 8.5l-3 5"/></svg>
+
+  <main id="content" tabindex="-1">
+    <div class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Self-hosted SD-WAN</p>
+          <h1>One private network for your branches</h1>
+          <p class="lead">Connect offices, warehouses and individual servers on infrastructure you control. If one relay goes down, AnchorMesh routes traffic through a backup relay if both sites can reach it.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#pilot">Plan a two-site pilot</a>
+            <a class="text-action" href="#how">Install &amp; test <span aria-hidden="true">↓</span></a>
           </div>
-          <h3>Direct site links</h3>
-          <p>Use an existing WireGuard tunnel for a pair of IPv4 networks. While the tunnel responds to probes, traffic travels directly between sites, bypassing the anchors.</p>
         </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-5"/></svg>
+        <figure class="route-map">
+          <div class="map-title">How a warehouse reaches the office ERP</div>
+          <div class="scenario" role="group" aria-label="Failover example">
+            <input type="radio" name="route" id="normal" checked>
+            <label for="normal">Both anchors online</label>
+            <input type="radio" name="route" id="outage">
+            <label for="outage">Anchor 1 offline</label>
           </div>
-          <h3>Backup across providers</h3>
-          <p>Place anchors on separate networks. Add more with a token and the same software. Each gets its own address and keys.</p>
-        </div>
-        <div class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h10v6H4zM14 10h3l3 3v3h-6v-6z"/><circle cx="8" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>
+          <div class="network" aria-hidden="true">
+            <svg viewBox="0 0 400 200" fill="none" stroke="currentColor" stroke-width="2">
+              <path class="primary" d="M56 78 V38 H344 V78"/>
+              <path class="reserve" d="M56 122 V162 H344 V122"/>
+              <g stroke-linejoin="round">
+                <path d="M31 118V94L56 81L81 94V118Z M42 118V99H70V118 M42 106H70 M42 112H70"/>
+                <path d="M326 118V80H351V118 M351 95H364V118H320 M334 89H338 M342 89H346 M334 97H338 M342 97H346 M335 118V106H342V118"/>
+              </g>
+            </svg>
+            <span class="primary">Anchor 1</span>
+            <span class="reserve">Anchor 2</span>
+            <b>Warehouse</b><b>Office</b>
           </div>
-          <h3>When networks restrict UDP</h3>
-          <p>Configure the site to carry WireGuard over secure WebSockets (WSS) on TCP 443 to a compatible anchor. This helps where WSS is allowed. Some networks may block both transports.</p>
-        </div>
+          <figcaption>
+            <span class="before">The warehouse reaches the office through anchor 1. A second relay server, anchor 2, provides a backup route.</span>
+            <span class="after">The warehouse reconnects through anchor 2. Service may be interrupted while the route changes.</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
-  </section>
 
-  <section id="how" class="band">
-    <div class="wrap how-grid">
-      <div>
+    <section id="use-cases">
+      <div class="wrap">
         <div class="section-head">
-          <div class="kicker">How it works</div>
-          <h2>Deploy your network</h2>
-          <p>Choose how to install anchors. An administrator can deploy a prepared bundle over SSH or enroll nodes with tokens. The steps below show token enrollment, tested in containers.</p>
+          <h2>What would you connect?</h2>
+          <p>Start with the service people at another site need to reach.</p>
         </div>
-        <div class="steps">
-          <div class="step">
-            <div class="step-n">1</div>
-            <div>
+        <div class="use-case-list">
+          <div class="use-case">
+            <h3>Give branches access to the same systems</h3>
+            <p>Use a gateway at each office, store or warehouse to reach services such as inventory or accounting. Devices keep their addresses. Each site needs a distinct subnet.</p>
+          </div>
+          <div class="use-case">
+            <h3>A single server without its LAN</h3>
+            <p>Enroll a Linux monitoring server as a member with its own private address. The network behind it stays outside AnchorMesh routing.</p>
+          </div>
+          <div class="use-case">
+            <h3>Remote support</h3>
+            <p>From a Linux workstation an engineer can test primary and backup access to a router and open an SSH session. Provision keys and access channels separately.</p>
+          </div>
+          <div class="use-case">
+            <h3>New branches and providers</h3>
+            <p>Add a gateway by token. When changing providers, join a replacement anchor and test connectivity before taking the old one out of service.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pilot" class="pilot">
+      <div class="wrap cta">
+        <div>
+          <h2>Ready to connect more branches?</h2>
+          <p>Choose two sites and one service for the pilot. Agree on a maximum interruption with the service owner.</p>
+          <ol class="criteria">
+            <li>Access<p>The warehouse can reach the ERP system. A restricted network remains out of reach.</p></li>
+            <li>Failover<p>Take the active anchor offline in a test environment. Time the first successful transaction after the outage and compare the delay with your limit.</p></li>
+            <li>Recovery<p>Restore the anchor. Repeat the transaction from the warehouse and verify that access restrictions still apply.</p></li>
+          </ol>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#start">See the demo</a>
+          <a class="btn btn-secondary" href="#how">Review requirements</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Keep branches connected</h2>
+          <p>Suppose a warehouse uses an inventory system at headquarters. The sites have a direct link and a backup through relay servers you operate, called anchors. Staff keep using the same address when the route changes.</p>
+        </div>
+        <div class="text-columns">
+          <div class="text-block">
+            <h3>Direct site links</h3>
+            <p>Use an existing WireGuard tunnel for a pair of IPv4 networks. While the tunnel responds to probes, traffic travels directly between sites, bypassing the anchors.</p>
+          </div>
+          <div class="text-block">
+            <h3>Backup across providers</h3>
+            <p>Place anchors on separate networks. Add more with a token and the same software. Each gets its own address and keys.</p>
+          </div>
+          <div class="text-block">
+            <h3>When networks restrict UDP</h3>
+            <p>Configure the site to carry WireGuard over secure WebSockets (WSS) on TCP 443 to a compatible anchor. This helps where WSS is allowed. Some networks may block both transports.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="band">
+      <div class="wrap how-grid">
+        <div>
+          <div class="section-head">
+            <h2>Install AnchorMesh</h2>
+            <p>Choose how to install anchors. An administrator can deploy a prepared bundle over SSH or enroll nodes with tokens. The steps below show token enrollment, tested in containers.</p>
+            <p><a href="#downloads">OpenWrt packages</a> · <a href="#start">Docker demo</a></p>
+          </div>
+          <ol class="steps">
+            <li class="step">
               <h3>Bring up anchors</h3>
               <p>For Debian or Ubuntu on amd64, prepare the two binaries listed in <code>artifacts.json</code>. Without a separate pulse board, run <code>bin/install-anchor</code> with <code>--no-board</code>. Use <code>--init</code> on the first anchor and <code>--join</code> with a fresh token on each additional anchor. Check the result and confirm from a new SSH session.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-n">2</div>
-            <div>
+            </li>
+            <li class="step">
               <h3>Join a network or a host</h3>
               <p>Issue a short-lived site token on an anchor. Include a LAN prefix for a gateway or leave it out for a single host. Install the Linux agent or OpenWrt package, run <code>join</code> and start the service. On a standalone server, follow the README instructions for packet forwarding before starting the service.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-n">3</div>
-            <div>
+            </li>
+            <li class="step">
               <h3>Grant access and test</h3>
               <p>Set rules between groups of members. Check the route and service, then test the backup. Confirm site network changes from a fresh session before the rollback timer expires.</p>
+            </li>
+          </ol>
+        </div>
+        <figure class="failover">
+          <h3>When an anchor drops out</h3>
+          <dl class="failover-routes">
+            <div>
+              <dt>Before failure</dt>
+              <dd><span>Site A</span><span aria-hidden="true">↔</span><strong>Anchor 1</strong><span aria-hidden="true">↔</span><span>Site B</span></dd>
             </div>
+            <div>
+              <dt>After failure</dt>
+              <dd><span>Site A</span><span aria-hidden="true">↔</span><strong>Anchor 2</strong><span aria-hidden="true">↔</span><span>Site B</span></dd>
+            </div>
+          </dl>
+          <figcaption>Babel finds a route through a working anchor. Traffic may briefly pause during the switch.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="wrap how-grid">
+        <div>
+          <div class="section-head">
+              <h2>When traffic goes direct</h2>
+            <p>An administrator provisions the tunnel and enables direct routing at both sites for one pair of advertised IPv4 networks. This requires Babel with a dedicated routing table.</p>
+          </div>
+          <ul class="feature-list">
+            <li><span><strong>Selection.</strong> The agent checks for a reply through the tunnel. It does not compare speeds or latency across routes.</span></li>
+            <li><span><strong>Failover.</strong> The first missed probe disables the direct route. An available anchor route takes over.</span></li>
+            <li><span><strong>Recovery.</strong> Traffic returns to the direct link after eight seconds of successful probes.</span></li>
+            <li><span><strong>Access.</strong> Both paths enforce the last received rules. An authorized pair can keep communicating directly even if the anchors are unreachable.</span></li>
+          </ul>
+        </div>
+        <aside class="plane-list">
+          <h3>What runs where</h3>
+          <dl>
+            <div><dt>On the anchors</dt><dd>Membership, WireGuard over UDP or WSS, and Babel routing.</dd></div>
+            <div><dt>Between sites</dt><dd>An optional direct tunnel with manual or automatic route selection based on reachability.</dd></div>
+            <div><dt>For administrators</dt><dd>Separate keys and access paths. Joining the network grants no management rights.</dd></div>
+            <div><dt>When a change fails</dt><dd>A local guard checks the boot ID and tracks each change. A timer rolls back unconfirmed changes.</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features" class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What your IT team controls</h2>
+          <p>Use the AnchorMesh command line to manage members, routes and access. Plugins extend the deployment.</p>
+        </div>
+        <div class="split">
+          <div class="text-block">
+            <h3>Network &amp; reliability</h3>
+            <ul class="feature-list">
+              <li>Equal anchors on your own Linux servers or VPS instances. If you use the optional trust list, approve each new anchor after verification. The list holds up to 64 anchors.</li>
+              <li>Linux and OpenWrt agents track reachability. Babel selects routes per destination.</li>
+              <li>WireGuard over UDP or WSS to the anchor. Adjust MTU and TCP MSS to suit the link.</li>
+              <li>Inter-site access is closed by default. Label-based rules apply to addresses, with no per-port selection.</li>
+              <li>If confirmation times out, the anchor restores its firewall and SSH settings. The site agent uses a separate rollback timer for network settings.</li>
+            </ul>
+          </div>
+          <div class="text-block">
+            <h3>Operations &amp; control</h3>
+            <ul class="feature-list">
+              <li>Issue temporary tokens, change addresses and subnets, remove members and rotate keys.</li>
+              <li><span>Inspect member status, site health reports, routes and logs. <a href="#engineering">How to troubleshoot connectivity</a></span></li>
+              <li>Check version compatibility before rolling out upgrades in stages.</li>
+              <li>Back up and restore node state, leave the network or uninstall.</li>
+              <li>SSH provisioning offers additional checks, monitoring and a watchdog.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note">
+          <strong>Project status:</strong> AnchorMesh is in active development. The one-machine demo and container tests cover the core joining and failover scenarios. Review the <a href="https://github.com/egorchenkov/anchormesh/blob/main/README.en.md">README</a> and <a href="https://github.com/egorchenkov/anchormesh/blob/main/CONTRACT.md">contract</a> before production use.
+        </div>
+      </div>
+    </section>
+
+    <section id="sdwan">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Keep access to remote equipment</h2>
+          <p>Network membership grants no administrative rights. Set up independent access to Linux and OpenWrt devices from an engineer’s workstation.</p>
+        </div>
+        <div class="text-columns">
+          <div class="text-block">
+            <h3>Prepare two ways in</h3>
+            <p>Use Python 3 and OpenSSH on Linux. Configure device SSH, pin host keys and list primary and backup paths with separate dependencies in the operator profile.</p>
+          </div>
+          <div class="text-block">
+            <h3>Check the backup</h3>
+            <p>Run management check to test access. The guard command requires two working paths to the same device with no shared dependencies declared in the profile.</p>
+          </div>
+          <div class="text-block">
+            <h3>Confirm changes</h3>
+            <p>Use connect to open a new session. Verify access and traffic before confirming changes. Interrupted commands are never replayed automatically.</p>
           </div>
         </div>
       </div>
-      <div class="card">
-        <div class="kicker">Failover at a glance</div>
-        <h3 style="margin-top:0;margin-bottom:14px;">How failover works</h3>
-        <div class="diagram-wrap">
-          <svg viewBox="0 0 700 360" role="img" aria-label="Failover diagram: traffic moves from a failed anchor to a healthy anchor">
-            <defs>
-              <style>
-                .lbl{font:13px Inter,Segoe UI,Arial,sans-serif;fill:#29413f}
-                .lbl-b{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:#172321}
-                .lbl-s{font:12px Inter,Segoe UI,Arial,sans-serif;fill:#5f706d}
-                .good{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:#0f766e}
-                .bad{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:#a15a1a}
-              </style>
-              <marker id="ag" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0f766e"/></marker>
-              <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d9a06a"/></marker>
-            </defs>
-            <rect x="0" y="0" width="700" height="360" rx="18" fill="#fbfefd"/>
-            <text class="lbl-b" x="175" y="38" text-anchor="middle">Before</text>
-            <text class="lbl-b" x="525" y="38" text-anchor="middle">Anchor fails</text>
-            <line x1="350" y1="20" x2="350" y2="330" stroke="#dbe7e4" stroke-dasharray="5 5"/>
+    </section>
 
-            <!-- before -->
-            <rect x="55" y="70" width="100" height="54" rx="12" fill="#fff" stroke="#cfe0db"/>
-            <text class="lbl-b" x="105" y="102" text-anchor="middle">Site A</text>
-            <rect x="195" y="70" width="100" height="54" rx="12" fill="#fff" stroke="#cfe0db"/>
-            <text class="lbl-b" x="245" y="102" text-anchor="middle">Site B</text>
-            <rect x="130" y="210" width="90" height="54" rx="12" fill="#e9f7f4" stroke="#8fcac0"/>
-            <text class="lbl-b" x="175" y="236" text-anchor="middle">anchor 1</text>
-            <text class="good" x="175" y="254" text-anchor="middle">active</text>
-            <rect x="30" y="250" width="80" height="46" rx="10" fill="#f7fbfa" stroke="#d7e2de"/>
-            <text class="lbl-s" x="70" y="277" text-anchor="middle">anchor 2</text>
-            <path d="M105 124 L155 210" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#ag)"/>
-            <path d="M245 124 L195 210" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#ag)"/>
-            <path d="M120 124 L80 250" fill="none" stroke="#c7d8d4" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <path d="M230 124 L95 252" fill="none" stroke="#c7d8d4" stroke-width="1.5" stroke-dasharray="5 4"/>
-            <text class="good" x="175" y="322" text-anchor="middle">traffic flows</text>
-
-            <!-- after -->
-            <rect x="405" y="70" width="100" height="54" rx="12" fill="#fff" stroke="#cfe0db"/>
-            <text class="lbl-b" x="455" y="102" text-anchor="middle">Site A</text>
-            <rect x="545" y="70" width="100" height="54" rx="12" fill="#fff" stroke="#cfe0db"/>
-            <text class="lbl-b" x="595" y="102" text-anchor="middle">Site B</text>
-            <rect x="480" y="210" width="90" height="54" rx="12" fill="#fbf1ea" stroke="#e7c7b0"/>
-            <text class="lbl-b" x="525" y="236" text-anchor="middle">anchor 1</text>
-            <text class="bad" x="525" y="254" text-anchor="middle">down</text>
-            <rect x="610" y="250" width="80" height="46" rx="10" fill="#e9f7f4" stroke="#8fcac0"/>
-            <text class="lbl-b" x="650" y="272" text-anchor="middle">anchor 2</text>
-            <text class="good" x="650" y="288" text-anchor="middle">active</text>
-            <path d="M455 124 L505 210" fill="none" stroke="#e0b088" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ar)"/>
-            <path d="M595 124 L545 210" fill="none" stroke="#e0b088" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ar)"/>
-            <path d="M470 124 L632 250" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#ag)"/>
-            <path d="M580 124 L640 250" fill="none" stroke="#0f766e" stroke-width="2.4" marker-end="url(#ag)"/>
-            <text class="good" x="545" y="322" text-anchor="middle">rerouted automatically</text>
-          </svg>
-        </div>
-        <p class="diagram-caption">When an anchor fails, the Babel routing protocol looks for a route through another anchor. Traffic may pause during the switch.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="architecture">
-    <div class="wrap how-grid">
-      <div>
+    <section id="engineering">
+      <div class="wrap">
         <div class="section-head">
-          <div class="kicker">Architecture</div>
-          <h2>When traffic goes direct</h2>
-          <p>An administrator provisions the tunnel and enables direct routing at both sites for one pair of advertised IPv4 networks. This requires Babel with a dedicated routing table.</p>
+          <h2>How the network grows with each new branch</h2>
+          <p>With three anchors serving every site, each new branch needs just three tunnels. In a full mesh, it would need a tunnel to every existing site.</p>
         </div>
-        <ul class="feature-list">
-          <li><span><strong>Selection.</strong> The agent checks for a reply through the tunnel. It does not compare speeds or latency across routes.</span></li>
-          <li><span><strong>Failover.</strong> The first missed probe disables the direct route. An available anchor route takes over.</span></li>
-          <li><span><strong>Recovery.</strong> Traffic returns to the direct link after eight seconds of successful probes.</span></li>
-          <li><span><strong>Access.</strong> Both paths enforce the last received rules. An authorized pair can keep communicating directly even if the anchors are unreachable.</span></li>
-        </ul>
+        <div class="engineering-grid">
+          <div class="text-block">
+            <table class="tunnel-count">
+              <caption>Tunnel count by network size</caption>
+              <thead><tr><th scope="col">Sites</th><th scope="col">Full mesh</th><th scope="col">AnchorMesh</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">10</th><td>45</td><td>33</td></tr>
+                <tr><th scope="row">50</th><td>1,225</td><td>153</td></tr>
+                <tr><th scope="row">100</th><td>4,950</td><td>303</td></tr>
+                <tr><th scope="row">500</th><td>124,750</td><td>1,503</td></tr>
+                <tr><th scope="row">1,000</th><td>499,500</td><td>3,003</td></tr>
+              </tbody>
+            </table>
+            <p>For 100 sites, that’s 300 site-to-anchor tunnels plus 3 between the anchors. Optional direct site links count separately.</p>
+            <div class="note"><strong>These are topology calculations.</strong> Load testing at hundreds or thousands of sites is still pending. During a pilot, measure anchor utilization, traffic volume, route count and recovery time after a failure.</div>
+          </div>
+          <div class="faq">
+            <h3>Connectivity, routing and troubleshooting</h3>
+            <details>
+              <summary>What if a provider blocks WireGuard over UDP?</summary>
+              <p>An administrator can carry WireGuard inside a secure WebSocket (WSS) over TCP 443. Site addresses and routing rules stay the same. The anchor must offer WSS and the network must allow it. Switching from UDP to WSS is manual.</p>
+            </details>
+            <details>
+              <summary>How does the network choose a route?</summary>
+              <p>By default, sites advertise approved subnets using Babel (RFC 8966, implemented by <code>babeld</code>). Babel selects a route per subnet using a metric. Administrators can adjust the cost of using each anchor. If a route fails, Babel switches to an available alternative.</p>
+              <p>A <a href="#architecture">direct tunnel</a> configured for a pair of subnets takes priority while it passes health checks, even if the path through the anchors is faster.</p>
+            </details>
+            <details>
+              <summary>Can replies return through a different anchor?</summary>
+              <p>Yes. This is asymmetric routing. A request from the warehouse can go through one anchor and the office reply can return through another. In Babel mode each link has its own WireGuard interface. Sites use loose reverse path filtering (<code>rp_filter=2</code>).</p>
+              <p>Anchors forward traffic for permitted pairs in both directions using stateless rules. The receiving site checks who may initiate a connection and tracks its state. Anchors do not need to synchronize conntrack tables.</p>
+            </details>
+            <details>
+              <summary>The tunnel is up but the service is unreachable. What should I check?</summary>
+              <p>A successful WireGuard handshake does not guarantee that large packets get through.</p>
+              <ol>
+                <li>Check membership and the selected path at both sites with <code>anchormesh status</code> and <code>anchormesh site show</code>.</li>
+                <li>Check handshakes and counters with <code>wg show</code>, routes with <code>ip route show table all proto babel</code> and permissions with <code>anchormesh policy show</code>.</li>
+                <li>For anchors with the probe enabled, <code>anchormesh flow</code> tests 64 KiB in each direction between site and anchor. If it stalls, check MTU and MSS.</li>
+                <li>Test the service from the remote site. Compare <code>anchormesh logs</code> and <code>tcpdump</code> captures at both ends to locate a missing request or reply.</li>
+              </ol>
+            </details>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <div class="kicker">Inside the mesh</div>
-        <h3 style="margin-top:0;margin-bottom:14px;">Connectivity, management and recovery</h3>
-        <div class="diagram-wrap">
-          <svg viewBox="0 0 700 380" role="img" aria-label="Architecture diagram: core, direct, management and recovery functions around two sites and anchors">
-            <defs>
-              <style>
-                .lbl{font:13px Inter,Segoe UI,Arial,sans-serif;fill:#29413f}
-                .lbl-b{font:600 14px Inter,Segoe UI,Arial,sans-serif;fill:#172321}
-                .lbl-s{font:12px Inter,Segoe UI,Arial,sans-serif;fill:#5f706d}
-                .pill{font:600 12px Inter,Segoe UI,Arial,sans-serif;fill:#0f5f59}
-              </style>
-            </defs>
-            <rect x="0" y="0" width="700" height="380" rx="18" fill="#fbfefd"/>
-            <rect x="40" y="40" width="140" height="64" rx="14" fill="#ffffff" stroke="#cfe0db"/>
-            <text class="lbl-b" x="110" y="65" text-anchor="middle">Site A</text>
-            <text class="lbl-s" x="110" y="86" text-anchor="middle">agent · LAN</text>
-            <rect x="520" y="40" width="140" height="64" rx="14" fill="#ffffff" stroke="#cfe0db"/>
-            <text class="lbl-b" x="590" y="65" text-anchor="middle">Site B</text>
-            <text class="lbl-s" x="590" y="86" text-anchor="middle">agent · LAN</text>
+    </section>
 
-            <rect x="215" y="36" width="270" height="72" rx="16" fill="#e9f7f4" stroke="#8fcac0"/>
-            <text class="lbl-b" x="350" y="62" text-anchor="middle">Core plane</text>
-            <text class="lbl-s" x="350" y="82" text-anchor="middle">equal anchors · membership · Babel</text>
-            <text class="pill" x="350" y="99" text-anchor="middle">WireGuard / WSS / UDP</text>
-            <path d="M180 72 L215 72" stroke="#7fa9a3" stroke-width="2"/>
-            <path d="M520 72 L485 72" stroke="#7fa9a3" stroke-width="2"/>
-
-            <rect x="40" y="168" width="620" height="70" rx="16" fill="#ffffff" stroke="#d7e2de"/>
-            <text class="lbl-b" x="60" y="194">Direct plane</text>
-            <text class="lbl-s" x="60" y="216">optional site-to-site tunnel with probe-based selection</text>
-            <rect x="500" y="183" width="140" height="40" rx="10" fill="#f3faf8" stroke="#d7e8e3"/>
-            <text class="pill" x="570" y="208" text-anchor="middle">off · manual · auto</text>
-
-            <rect x="40" y="256" width="300" height="94" rx="16" fill="#ffffff" stroke="#d7e2de"/>
-            <text class="lbl-b" x="60" y="282">Management plane</text>
-            <text class="lbl-s" x="60" y="304">separate keys, independent channels,</text>
-            <text class="lbl-s" x="60" y="324">no automatic trust from cluster join</text>
-
-            <rect x="360" y="256" width="300" height="94" rx="16" fill="#ffffff" stroke="#d7e2de"/>
-            <text class="lbl-b" x="380" y="282">Recovery plane</text>
-            <text class="lbl-s" x="380" y="304">rollback timer, boot ID, local guard,</text>
-            <text class="lbl-s" x="380" y="324">single owner of every change</text>
-          </svg>
-        </div>
-        <p class="diagram-caption">Direct routing and independent administrator access are optional.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="use-cases">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">Use cases</div>
-        <h2>What you can connect</h2>
-        <p>Combine branch networks, individual machines and administrator workstations.</p>
-      </div>
-      <div class="grid-2">
-        <div class="card use-case">
-          <div class="tag">Branches</div>
-          <h3>Connect offices and branches</h3>
-          <p>Connect the office, stores and warehouse through their gateways. Devices keep their addresses. Choose non-overlapping networks for each site.</p>
-        </div>
-        <div class="card use-case">
-          <div class="tag">Single host</div>
-          <h3>A single server without its LAN</h3>
-          <p>Enroll a Linux monitoring server as a member with its own private address. The network behind it stays outside Anchormesh routing.</p>
-        </div>
-        <div class="card use-case">
-          <div class="tag">Management</div>
-          <h3>Remote support</h3>
-          <p>From a Linux workstation an engineer can test primary and backup access to a router and open an SSH session. Provision keys and access channels separately.</p>
-        </div>
-        <div class="card use-case">
-          <div class="tag">Expansion</div>
-          <h3>New branches and providers</h3>
-          <p>Add a gateway by token. When changing providers, join a replacement anchor and test connectivity before taking the old one out of service.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="features" class="band">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">Inside the product</div>
-        <h2>What your IT team controls</h2>
-        <p>Use the Anchormesh command line to manage members, routes and access. Plugins extend the deployment.</p>
-      </div>
-      <div class="split">
-        <div class="card">
-          <h3>Network &amp; reliability</h3>
-          <ul class="feature-list">
-            <li>Equal anchors on your own Linux servers or VPS instances. If you use the optional trust list, approve each new anchor after verification. The list holds up to 64 anchors.</li>
-            <li>Linux and OpenWrt agents track reachability. Babel selects routes per destination.</li>
-            <li>WireGuard over UDP or WSS to the anchor. Adjust MTU and TCP MSS to suit the link.</li>
-            <li>Inter-site access is closed by default. Label-based rules apply to addresses, with no per-port selection.</li>
-            <li>If confirmation times out, the anchor restores its firewall and SSH settings. The site agent uses a separate rollback timer for network settings.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Operations &amp; control</h3>
-          <ul class="feature-list">
-            <li>Issue temporary tokens, change addresses and subnets, remove members and rotate keys.</li>
-            <li><span>Inspect member status, site health reports, routes and logs. <a href="#engineering">How to troubleshoot connectivity</a></span></li>
-            <li>Check version compatibility before rolling out upgrades in stages.</li>
-            <li>Back up and restore node state, leave the network or uninstall.</li>
-            <li>SSH provisioning offers additional checks, monitoring and a watchdog.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note">
-        <strong>Project status:</strong> Anchormesh is in active development. The one-machine demo and container tests cover the core joining and failover scenarios. Review the <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/README.en.md">README</a> and <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/CONTRACT.md">contract</a> before production use.
-      </div>
-    </div>
-  </section>
-
-  <section id="sdwan">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">Management</div>
-        <h2>Keep access to remote equipment</h2>
-        <p>Network membership grants no administrative rights. Set up independent access to Linux and OpenWrt devices from an engineer’s workstation.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Prepare two ways in</h3>
-          <p>Use Python 3 and OpenSSH on Linux. Configure device SSH, pin host keys and list primary and backup paths with separate dependencies in the operator profile.</p>
-        </div>
-        <div class="card">
-          <h3>Check the backup</h3>
-          <p>Run management check to test access. The guard command requires two working paths to the same device with no shared dependencies declared in the profile.</p>
-        </div>
-        <div class="card">
-          <h3>Confirm changes</h3>
-          <p>Use connect to open a new session. Verify access and traffic before confirming changes. Interrupted commands are never replayed automatically.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="engineering">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">For engineers</div>
-        <h2>How the network grows with each new branch</h2>
-        <p>With three anchors serving every site, each new branch needs just three tunnels. In a full mesh, it would need a tunnel to every existing site.</p>
-      </div>
-      <div class="how-grid">
-        <div class="card">
-          <table>
-            <caption>Tunnel count by network size</caption>
-            <thead><tr><th scope="col">Sites</th><th scope="col">Full mesh</th><th scope="col">Anchormesh</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">10</th><td>45</td><td>33</td></tr>
-              <tr><th scope="row">50</th><td>1,225</td><td>153</td></tr>
-              <tr><th scope="row">100</th><td>4,950</td><td>303</td></tr>
-              <tr><th scope="row">500</th><td>124,750</td><td>1,503</td></tr>
-              <tr><th scope="row">1,000</th><td>499,500</td><td>3,003</td></tr>
-            </tbody>
-          </table>
-          <p>For 100 sites, that’s 300 site-to-anchor tunnels plus 3 between the anchors. Optional direct site links count separately.</p>
-          <div class="note"><strong>These are topology calculations.</strong> Load testing at hundreds or thousands of sites is still pending. During a pilot, measure anchor utilization, traffic volume, route count and recovery time after a failure.</div>
-        </div>
-        <div class="card">
-          <h3>Connectivity, routing and troubleshooting</h3>
-          <details>
-            <summary>What if a provider blocks WireGuard over UDP?</summary>
-            <p>An administrator can carry WireGuard inside a secure WebSocket (WSS) over TCP 443. Site addresses and routing rules stay the same. The anchor must offer WSS and the network must allow it. Switching from UDP to WSS is manual.</p>
-          </details>
-          <details>
-            <summary>How does the network choose a route?</summary>
-            <p>By default, sites advertise approved subnets using Babel (RFC 8966, implemented by <code>babeld</code>). Babel selects a route per subnet using a metric. Administrators can adjust the cost of using each anchor. If a route fails, Babel switches to an available alternative.</p>
-            <p>A <a href="#architecture">direct tunnel</a> configured for a pair of subnets takes priority while it passes health checks, even if the path through the anchors is faster.</p>
-          </details>
-          <details>
-            <summary>Can replies return through a different anchor?</summary>
-            <p>Yes. This is asymmetric routing. A request from the warehouse can go through one anchor and the office reply can return through another. In Babel mode each link has its own WireGuard interface. Sites use loose reverse path filtering (<code>rp_filter=2</code>).</p>
-            <p>Anchors forward traffic for permitted pairs in both directions using stateless rules. The receiving site checks who may initiate a connection and tracks its state. Anchors do not need to synchronize conntrack tables.</p>
-          </details>
-          <details>
-            <summary>The tunnel is up but the service is unreachable. What should I check?</summary>
-            <p>A successful WireGuard handshake does not guarantee that large packets get through.</p>
-            <ol>
-              <li>Check membership and the selected path at both sites with <code>anchormesh status</code> and <code>anchormesh site show</code>.</li>
-              <li>Check handshakes and counters with <code>wg show</code>, routes with <code>ip route show table all proto babel</code> and permissions with <code>anchormesh policy show</code>.</li>
-              <li>For anchors with the probe enabled, <code>anchormesh flow</code> tests 64 KiB in each direction between site and anchor. If it stalls, check MTU and MSS.</li>
-              <li>Test the service from the remote site. Compare <code>anchormesh logs</code> and <code>tcpdump</code> captures at both ends to locate a missing request or reply.</li>
-            </ol>
-          </details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="downloads">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="kicker">Anchormesh 0.13.0</div>
-        <h2>OpenWrt packages</h2>
-        <p>Choose the package for your router and verify its SHA-256 checksum before installation.</p>
-      </div>
-      <div class="hero-actions">
-        <a class="btn btn-secondary" href="https://github.com/egorchenkov/anchormesh/releases/download/0.13.0/anchormesh_0.13.0-r1_all.ipk">OpenWrt 24.10 · IPK</a>
-        <a class="btn btn-secondary" href="https://github.com/egorchenkov/anchormesh/releases/download/0.13.0/anchormesh-0.13.0-r1.apk">OpenWrt 25.12 · APK</a>
-        <a href="https://github.com/egorchenkov/anchormesh/releases/download/0.13.0/SHA256SUMS">SHA256SUMS</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="start" class="band">
-    <div class="wrap start-grid">
-      <div>
+    <section id="downloads" class="downloads">
+      <div class="wrap download-grid">
         <div class="section-head">
-          <div class="kicker">Quick start</div>
-          <h2>Test an anchor failure in the demo</h2>
-          <p>The Linux Docker demo starts two sites and two anchors, stops one anchor and checks connectivity recovers. This is a small example of redundancy.</p>
+          <h2>OpenWrt packages</h2>
+          <p class="release-label">Release 0.13.0</p>
+          <p>Choose the package for your router and verify its SHA-256 checksum before installation.</p>
         </div>
-        <ul class="start-notes">
-          <li>The initial build needs internet access. The test runs on isolated networks.</li>
-          <li>Shows the joining path: token enrollment, equal anchors, automatic failover.</li>
-          <li><span>Read the <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/README.en.md">README</a> and <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/CONTRACT.md">contract</a> for the production rollout.</span></li>
-        </ul>
+        <div class="package-links">
+          <a href="https://github.com/egorchenkov/anchormesh/releases/download/0.13.0/anchormesh_0.13.0-r1_all.ipk">OpenWrt 24.10 · IPK</a>
+          <a href="https://github.com/egorchenkov/anchormesh/releases/download/0.13.0/anchormesh-0.13.0-r1.apk">OpenWrt 25.12 · APK</a>
+          <a href="https://github.com/egorchenkov/anchormesh/releases/download/0.13.0/SHA256SUMS">SHA256SUMS</a>
+        </div>
       </div>
-      <div class="terminal">
-        <div class="term-top" aria-hidden="true"><span></span><span></span><span></span><em>bash</em></div>
-        <pre><code><span class="c">$ </span>git clone --branch 0.13.0 --single-branch https://github.com/egorchenkov/anchormesh.git
-<span class="c">$ </span>cd anchormesh
-<span class="c">$ </span>demo/anchormesh-demo test</code></pre>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <div class="wrap">
-      <div class="cta">
+    <section id="start" class="band">
+      <div class="wrap start-grid">
         <div>
-          <h2>Start with a pilot</h2>
-          <p>Pick two sites and a critical service. Verify access, failover and recovery before bringing in more branches.</p>
+          <div class="section-head">
+              <h2>Test an anchor failure in the demo</h2>
+            <p>The Linux Docker demo starts two sites and two anchors, stops one anchor and checks connectivity recovers. This is a small example of redundancy.</p>
+          </div>
+          <ul class="start-notes">
+            <li><a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/demo/README.md">Demo setup guide</a></li>
+            <li>The initial build needs internet access. The test runs on isolated networks.</li>
+            <li>Shows the joining path: token enrollment, equal anchors, automatic failover.</li>
+            <li><span>Read the <a href="https://github.com/egorchenkov/anchormesh/blob/main/README.en.md">README</a> and <a href="https://github.com/egorchenkov/anchormesh/blob/main/CONTRACT.md">contract</a> for the production rollout.</span></li>
+          </ul>
         </div>
-        <div class="hero-actions" style="margin:0;">
-          <a class="btn btn-primary" href="https://github.com/egorchenkov/anchormesh">Open repository</a>
-          <a class="btn btn-secondary" href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/demo/README.md">Run the demo</a>
+        <div class="terminal">
+          <div class="term-top" aria-hidden="true">bash</div>
+          <pre><code><span class="c">$ </span>git clone --branch 0.13.0 --single-branch https://github.com/egorchenkov/anchormesh.git
+  <span class="c">$ </span>cd anchormesh
+  <span class="c">$ </span>demo/anchormesh-demo test</code></pre>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+  </main>
 
   <footer class="footer">
     <div class="wrap footer-inner">
       <div>
-        <div class="brand" style="margin-bottom:10px;">
-          <span class="brand-mark" aria-hidden="true" style="width:30px;height:30px;border-radius:9px;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.7 7.2l2.8 7.6M16.3 7.2l-2.8 7.6M8 6h8"/></svg>
-          </span>
-          <span>Anchormesh</span>
-        </div>
+        <div class="brand" lang="en"><img class="brand-mark" src="favicon.svg" alt="" width="32" height="32">AnchorMesh</div>
         <div>Self-hosted SD-WAN for distributed sites. Apache-2.0 license.</div>
         <div>Developed on the <a href="https://generalbrain.com/"><strong>GeneralBrain.com</strong></a> platform.</div>
       </div>
       <div class="small-links">
         <a href="https://github.com/egorchenkov/anchormesh">GitHub</a>
-        <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/README.en.md">Documentation</a>
-        <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/CONTRACT.md">Contract</a>
-        <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/MANAGEMENT.md">Management</a>
-        <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/THREAT-MODEL.md">Threat model</a>
+        <a href="https://github.com/egorchenkov/anchormesh/blob/main/README.en.md">Documentation</a>
+        <a href="https://github.com/egorchenkov/anchormesh/blob/main/CONTRACT.md">Contract</a>
+        <a href="https://github.com/egorchenkov/anchormesh/blob/main/MANAGEMENT.md">Management</a>
+        <a href="https://github.com/egorchenkov/anchormesh/blob/main/THREAT-MODEL.md">Threat model</a>
         <a href="ru/">Русский</a>
       </div>
     </div>

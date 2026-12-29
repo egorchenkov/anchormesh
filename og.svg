@@ -1,31 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f8fbfa"/>
-      <stop offset="1" stop-color="#eaf3f0"/>
-    </linearGradient>
-    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0f766e"/>
-      <stop offset="1" stop-color="#1a9a8d"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect x="56" y="56" width="1088" height="518" rx="36" fill="#ffffff" stroke="#d7e2de" stroke-width="2"/>
-  <rect x="100" y="100" width="72" height="72" rx="20" fill="url(#mark)"/>
-  <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="124" cy="124" r="6"/><circle cx="148" cy="124" r="6"/><circle cx="136" cy="150" r="6"/>
-    <path d="M129 126l5 18M143 126l-5 18M130 124h12"/>
-  </g>
-  <text x="196" y="151" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="54" font-weight="700" fill="#172321">Anchormesh</text>
-  <text x="100" y="252" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="66" font-weight="700" fill="#172321">One private network</text>
-  <text x="100" y="330" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="66" font-weight="700" fill="#172321">across all your sites.</text>
-  <text x="100" y="402" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" fill="#52615e">Self-hosted SD-WAN · equal anchors · WireGuard inside</text>
-  <g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="600">
-    <rect x="100" y="460" width="220" height="54" rx="14" fill="#e9f7f4" stroke="#8fcac0"/>
-    <text x="210" y="495" text-anchor="middle" fill="#0f5f59">EN / RU documentation</text>
-    <rect x="340" y="460" width="220" height="54" rx="14" fill="#e9f7f4" stroke="#8fcac0"/>
-    <text x="450" y="495" text-anchor="middle" fill="#0f5f59">Linux &amp; OpenWrt</text>
-    <rect x="580" y="460" width="220" height="54" rx="14" fill="#e9f7f4" stroke="#8fcac0"/>
-    <text x="690" y="495" text-anchor="middle" fill="#0f5f59">Apache-2.0</text>
+  <rect width="1200" height="630" fill="#f4f1e8"/>
+  <path d="M64 138H1136M64 546H1136" stroke="#c7c7b9" stroke-width="2"/>
+  <text x="64" y="103" font-family="system-ui,sans-serif" font-size="36" font-weight="700" fill="#202923">AnchorMesh</text>
+  <text x="64" y="235" font-family="monospace" font-size="23" fill="#782e1b">Self-hosted SD-WAN</text>
+  <text x="64" y="332" font-family="Georgia,serif" font-size="72" letter-spacing="-4" fill="#202923">One private</text>
+  <text x="64" y="412" font-family="Georgia,serif" font-size="72" letter-spacing="-4" fill="#202923">network for your sites.</text>
+  <rect x="800" y="187" width="336" height="304" fill="#26352d"/>
+  <path d="M858 279V242H968V279" fill="none" stroke="#f1aa83" stroke-width="4"/>
+  <path d="M858 279V411L968 279V411L1078 279V411L858 279M858 411L1078 279M968 279L1078 411" fill="none" stroke="#a7b8aa" stroke-width="2"/>
+  <g fill="#f4f1e8">
+    <circle cx="858" cy="279" r="8"/><circle cx="968" cy="279" r="8"/><circle cx="1078" cy="279" r="8"/>
+    <rect x="849" y="402" width="18" height="18"/><rect x="959" y="402" width="18" height="18"/><rect x="1069" y="402" width="18" height="18"/>
   </g>
 </svg>
