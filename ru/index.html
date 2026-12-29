@@ -361,9 +361,10 @@
             <p>Демо на Linux с Docker поднимает две площадки и две опоры, отключает одну опору и проверяет восстановление связи. Это минимальный пример резервирования.</p>
           </div>
           <ul class="start-notes">
-            <li><a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/demo/README.md">Руководство по запуску демо</a></li>
-            <li>Для первой сборки нужен интернет. Сам тест проходит в изолированных сетях.</li>
-            <li>Проверьте подключение по токену и автоматическое переключение.</li>
+            <li><a href="https://github.com/egorchenkov/anchormesh/blob/main/demo/README.md">Руководство по запуску демо</a></li>
+            <li>Нужны отдельная Linux-ВМ с WireGuard, Docker с NET_ADMIN, Git, Bash, Python 3 и интернет для первой сборки.</li>
+            <li>Выберите свободный префикс. В начале и в конце тест удаляет контейнеры и сети стенда с этими именами.</li>
+            <li>Ожидаемый итог — <code>result: PASS</code>. <a href="https://github.com/egorchenkov/anchormesh/issues/new?template=demo.yml">Сообщить об успехе или ошибке</a>.</li>
             <li><span>Перед внедрением изучите <a href="https://github.com/egorchenkov/anchormesh/blob/main/README.ru.md">README</a> и <a href="https://github.com/egorchenkov/anchormesh/blob/main/CONTRACT.md">контракт</a>.</span></li>
           </ul>
         </div>
@@ -371,6 +372,7 @@
           <div class="term-top" aria-hidden="true">bash</div>
           <pre><code><span class="c">$ </span>git clone --branch 0.13.0 --single-branch https://github.com/egorchenkov/anchormesh.git
   <span class="c">$ </span>cd anchormesh
+  <span class="c">$ </span>export AMDEMO_PREFIX=am-lab-01
   <span class="c">$ </span>demo/anchormesh-demo test</code></pre>
         </div>
       </div>

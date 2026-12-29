@@ -11,7 +11,13 @@
 
 ## Run a test
 
-- [Docker demo](https://github.com/egorchenkov/anchormesh/blob/0.13.0/demo/README.md): two anchors and two sites on a single Linux host
-- [English guide](https://github.com/egorchenkov/anchormesh/blob/0.13.0/README.en.md)
-- [Руководство](https://github.com/egorchenkov/anchormesh/blob/0.13.0/README.ru.md)
+- [Docker demo](https://github.com/egorchenkov/anchormesh/blob/main/demo/README.md): two anchors and two sites on a single Linux host
+- [English guide](https://github.com/egorchenkov/anchormesh/blob/main/README.en.md)
+- [Руководство](https://github.com/egorchenkov/anchormesh/blob/main/README.ru.md)
 - [Threat model](https://github.com/egorchenkov/anchormesh/blob/0.13.0/THREAT-MODEL.md)
+
+## Participate
+
+- [Contributing](https://github.com/egorchenkov/anchormesh/blob/main/CONTRIBUTING.md)
+- [Report a demo result](https://github.com/egorchenkov/anchormesh/issues/new?template=demo.yml)
+- [Security reporting](https://github.com/egorchenkov/anchormesh/blob/main/SECURITY.md)

@@ -361,9 +361,10 @@
             <p>The Linux Docker demo starts two sites and two anchors, stops one anchor and checks connectivity recovers. This is a small example of redundancy.</p>
           </div>
           <ul class="start-notes">
-            <li><a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/demo/README.md">Demo setup guide</a></li>
-            <li>The initial build needs internet access. The test runs on isolated networks.</li>
-            <li>Shows the joining path: token enrollment, equal anchors, automatic failover.</li>
+            <li><a href="https://github.com/egorchenkov/anchormesh/blob/main/demo/README.md">Demo setup guide</a></li>
+            <li>Use a disposable Linux VM with WireGuard, Docker with NET_ADMIN, Git, Bash, Python 3 and internet access for the first build.</li>
+            <li>Choose an unused prefix. The test removes matching lab containers and networks at the start and end.</li>
+            <li>Expected result — <code>result: PASS</code>. <a href="https://github.com/egorchenkov/anchormesh/issues/new?template=demo.yml">Report a successful run or a problem</a>.</li>
             <li><span>Read the <a href="https://github.com/egorchenkov/anchormesh/blob/main/README.en.md">README</a> and <a href="https://github.com/egorchenkov/anchormesh/blob/main/CONTRACT.md">contract</a> for the production rollout.</span></li>
           </ul>
         </div>
@@ -371,6 +372,7 @@
           <div class="term-top" aria-hidden="true">bash</div>
           <pre><code><span class="c">$ </span>git clone --branch 0.13.0 --single-branch https://github.com/egorchenkov/anchormesh.git
   <span class="c">$ </span>cd anchormesh
+  <span class="c">$ </span>export AMDEMO_PREFIX=am-lab-01
   <span class="c">$ </span>demo/anchormesh-demo test</code></pre>
         </div>
       </div>
