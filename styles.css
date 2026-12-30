@@ -371,3 +371,33 @@ p code, li code { padding: .05em .22em; background: var(--paper-deep); color: va
   .use-case { grid-template-columns: minmax(0, 1fr); }
   .tunnel-count { font-size: .84rem; }
 }
+
+/* Plugin names link to the matching version of each implementation. */
+.plugin-list { margin: 0; }
+.plugin-list > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 3px 12px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+.plugin-list dt { font-weight: 650; }
+.plugin-list dd { margin: 0; color: var(--muted); }
+#plugins .hero-actions { margin-top: 18px; }
+#plugins .note { margin-top: 26px; }
+#sdwan { background: var(--white); }
+@media (max-width: 960px) and (min-width: 681px), (max-width: 520px) {
+  .plugin-list > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 681px) and (max-width: 880px) {
+  .nav-inner { grid-template-columns: 1fr auto; gap: 0 12px; padding-top: 8px; }
+  .nav-links { grid-row: 2; grid-column: 1 / -1; border-top: 1px solid var(--line); }
+}
+@media (max-width: 390px) {
+  .nav-links { column-gap: 4px; }
+  .nav-links a { font-size: .76rem; letter-spacing: -.02em; }
+}
+@media (max-width: 344px) {
+  .nav-links { margin-inline: -10px; }
+}

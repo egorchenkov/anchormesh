@@ -46,6 +46,7 @@
       <nav class="nav-links" aria-label="Основная навигация">
         <a href="#pilot">Пилот</a>
         <a href="#how">Установка</a>
+        <a href="#plugins">Плагины</a>
         <a href="#engineering">Масштаб</a>
         <a href="#start">Демо</a>
       </nav>
@@ -232,7 +233,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Что контролирует ваша ИТ-команда</h2>
-          <p>Команды AnchorMesh управляют составом сети, маршрутами и доступом. Система плагинов позволяет расширять установку.</p>
+          <p>Команды AnchorMesh управляют составом сети, маршрутами и доступом. <a href="#plugins">Плагины</a> добавляют службы и проверки.</p>
         </div>
         <div class="split">
           <div class="text-block">
@@ -259,6 +260,40 @@
         <div class="note">
           <strong>Статус проекта:</strong> AnchorMesh в активной разработке. Демо на одной машине и контейнерные тесты покрывают базовые сценарии вступления и отказоустойчивости. Перед продакшеном изучите <a href="https://github.com/egorchenkov/anchormesh/blob/main/README.ru.md">README</a> и <a href="https://github.com/egorchenkov/anchormesh/blob/main/CONTRACT.md">контракт</a>.
         </div>
+      </div>
+    </section>
+
+    <section id="plugins" aria-labelledby="plugins-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="plugins-title">Плагины для опор Linux</h2>
+          <p>На одной опоре можно разместить AnchorMesh рядом с сайтом, на другой — следить за резервными копиями. Плагины выбирают в конфигурации каждой опоры.</p>
+        </div>
+        <div class="split">
+          <div>
+            <h3>В составе AnchorMesh 0.13.0</h3>
+            <dl class="plugin-list">
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh/tree/0.13.0/plugins/join-service"><code>join-service</code></a></dt><dd>Принимает новых участников и передаёт им обновления состава сети.</dd></div>
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh/tree/0.13.0/plugins/door-vhost"><code>door-vhost</code></a></dt><dd>Добавляет вход AnchorMesh на сервер nginx, где уже работают другие сайты.</dd></div>
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh/tree/0.13.0/plugins/sni-split"><code>sni-split</code></a></dt><dd>Позволяет двум службам использовать порт 443. Выбирает службу по имени сайта в запросе TLS.</dd></div>
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh/tree/0.13.0/plugins/host-roles"><code>host-roles</code></a></dt><dd>Открывает в сетевом фильтре опоры доступ к выбранным службам сервера.</dd></div>
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh/tree/0.13.0/plugins/carrier-flow"><code>carrier-flow</code></a></dt><dd>Проверяет, проходят ли данные по каналу в обе стороны.</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Отдельный комплект · AnchorMesh Plugins 0.1.0</h3>
+            <dl class="plugin-list">
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh-plugins/tree/0.1.0/plugins/dns-check"><code>dns-check</code></a></dt><dd>Сообщает, если опора получает по имени сервиса другой набор адресов.</dd></div>
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh-plugins/tree/0.1.0/plugins/backup-age"><code>backup-age</code></a></dt><dd>Замечает, что отметка об успешной копии устарела или пропала. Восстановление проверяют отдельно.</dd></div>
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh-plugins/tree/0.1.0/plugins/unit-watch"><code>unit-watch</code></a></dt><dd>Сообщает об остановке выбранных служб и таймеров systemd.</dd></div>
+            </dl>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://github.com/egorchenkov/anchormesh-plugins/releases/tag/0.1.0">Скачать плагины</a>
+              <a class="text-action" href="https://github.com/egorchenkov/anchormesh-plugins/blob/0.1.0/README.ru.md">Установка и проверка</a>
+            </div>
+          </div>
+        </div>
+        <p class="note"><strong>Свой плагин.</strong> Собственные интеграции можно хранить отдельно от ядра. Установщик запускает Python-код уже при проверке настроек. Перед подключением изучите исходники плагина. <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/CONTRACT.md#8-render-plugins-extension-point-of-the-render">Описание интерфейса</a></p>
       </div>
     </section>
 

@@ -46,6 +46,7 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#pilot">Pilot</a>
         <a href="#how">Deploy</a>
+        <a href="#plugins">Plugins</a>
         <a href="#engineering">Scaling</a>
         <a href="#start">Demo</a>
       </nav>
@@ -232,7 +233,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>What your IT team controls</h2>
-          <p>Use the AnchorMesh command line to manage members, routes and access. Plugins extend the deployment.</p>
+          <p>Use the AnchorMesh command line to manage members, routes and access. <a href="#plugins">Plugins</a> add services and health checks.</p>
         </div>
         <div class="split">
           <div class="text-block">
@@ -259,6 +260,40 @@
         <div class="note">
           <strong>Project status:</strong> AnchorMesh is in active development. The one-machine demo and container tests cover the core joining and failover scenarios. Review the <a href="https://github.com/egorchenkov/anchormesh/blob/main/README.en.md">README</a> and <a href="https://github.com/egorchenkov/anchormesh/blob/main/CONTRACT.md">contract</a> before production use.
         </div>
+      </div>
+    </section>
+
+    <section id="plugins" aria-labelledby="plugins-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="plugins-title">Plugins for Linux anchors</h2>
+          <p>Share a web server with AnchorMesh or see backup alerts alongside link health. Choose plugins for each anchor in its configuration.</p>
+        </div>
+        <div class="split">
+          <div>
+            <h3>Included in AnchorMesh 0.13.0</h3>
+            <dl class="plugin-list">
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh/tree/0.13.0/plugins/join-service"><code>join-service</code></a></dt><dd>Lets new members join and serves cluster membership updates.</dd></div>
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh/tree/0.13.0/plugins/door-vhost"><code>door-vhost</code></a></dt><dd>Adds AnchorMesh to an nginx server already hosting other sites.</dd></div>
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh/tree/0.13.0/plugins/sni-split"><code>sni-split</code></a></dt><dd>Shares port 443 with another TLS service by matching the requested host name.</dd></div>
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh/tree/0.13.0/plugins/host-roles"><code>host-roles</code></a></dt><dd>Allows selected services on the host through the anchor firewall.</dd></div>
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh/tree/0.13.0/plugins/carrier-flow"><code>carrier-flow</code></a></dt><dd>Tests whether data crosses the link in both directions.</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Separate package · AnchorMesh Plugins 0.1.0</h3>
+            <dl class="plugin-list">
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh-plugins/tree/0.1.0/plugins/dns-check"><code>dns-check</code></a></dt><dd>Flags an unexpected address returned by the local resolver.</dd></div>
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh-plugins/tree/0.1.0/plugins/backup-age"><code>backup-age</code></a></dt><dd>Flags a missing or overdue backup success marker. Test restores separately.</dd></div>
+              <div><dt><a href="https://github.com/egorchenkov/anchormesh-plugins/tree/0.1.0/plugins/unit-watch"><code>unit-watch</code></a></dt><dd>Reports inactive systemd services and timers.</dd></div>
+            </dl>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://github.com/egorchenkov/anchormesh-plugins/releases/tag/0.1.0">Get the plugins</a>
+              <a class="text-action" href="https://github.com/egorchenkov/anchormesh-plugins/blob/0.1.0/README.md">Setup &amp; offline test</a>
+            </div>
+          </div>
+        </div>
+        <p class="note"><strong>Build your own.</strong> Keep your own integrations in a separate site directory. The provisioner runs Python code during validation, so review plugins before loading them. <a href="https://github.com/egorchenkov/anchormesh/blob/0.13.0/CONTRACT.md#8-render-plugins-extension-point-of-the-render">Plugin interface</a></p>
       </div>
     </section>
 
