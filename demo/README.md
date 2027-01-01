@@ -48,11 +48,12 @@ This lab measures the first two.
 
 ## Tested environments
 
-So far the lab has only run on the disposable virtual machines that GitHub provides to the
-Actions of this repository ([Demo lab](../.github/workflows/demo.yml)), a new machine for every
-run: Ubuntu 24.04.5 LTS, kernel `7.0.0-1020-azure` (a few runs on `7.0.0-1018-aws`), Docker Engine
-28.0.4, WireGuard in the kernel,
-on `ubuntu-24.04-arm` (aarch64) and `ubuntu-24.04` (x86-64).
+The lab has run in two places so far: on the machine of the maintainers (tag `0.13.0`, Ubuntu
+24.04, arm64, Docker Engine 29.5.2) and on the disposable virtual machines that GitHub provides
+to the Actions of this repository ([Demo lab](../.github/workflows/demo.yml)), a new machine for
+every run: Ubuntu 24.04.5 LTS, kernel `7.0.0-1020-azure` (a few runs on `7.0.0-1018-aws`), Docker
+Engine 28.0.4, WireGuard in the kernel, on `ubuntu-24.04-arm` (aarch64) and `ubuntu-24.04`
+(x86-64). The numbers below are from the GitHub machines.
 
 - The full `test` passed 11 of 14 runs. In 2 runs the OpenWrt image did not build because
   `downloads.openwrt.org` cut the download (the script now repeats the package commands inside
@@ -82,8 +83,9 @@ on `ubuntu-24.04-arm` (aarch64) and `ubuntu-24.04` (x86-64).
 снова предпочтёт её. Время обнаружения маршрута и интервал между ответами ping
 измеряются отдельно. Время простоя приложения этот опыт не показывает.
 
-Лаборатория пока проверена только на одноразовых виртуальных машинах GitHub для Actions этого
-репозитория: Ubuntu 24.04.5 LTS, Docker Engine 28.0.4, ядро с WireGuard, arm64 и x86-64. Полный
+Лаборатория проверена в двух местах: на машине авторов (тег `0.13.0`, Ubuntu 24.04, arm64,
+Docker Engine 29.5.2) и на одноразовых виртуальных машинах GitHub для Actions этого репозитория
+(Ubuntu 24.04.5 LTS, Docker Engine 28.0.4, ядро с WireGuard, arm64 и x86-64). Полный
 `test` прошёл 11 раз из 14, подъём (`up`) повторён ещё 335 раз: обе площадки получают маршрут
 через `anchor-1` через 9–26 с после подключения. Другие дистрибутивы, Podman, rootless Docker и
 настоящий роутер OpenWrt ещё не проверялись — отчёт о такой машине нужен в
