@@ -1,0 +1,62 @@
+# The container lab of the quick start on a clean virtual machine of GitHub: two anchors, two sites
+# (Debian and OpenWrt) and two clients; then one anchor fails, both sites move to the other one and
+# return. `demo/anchormesh-demo test` exits 0 only if every check passed and nothing of the lab is left.
+# The lab needs Docker with NET_ADMIN for containers and kernel WireGuard; the runners are disposable.
+# Started by hand from the Actions tab on both architectures; it is not a gate of pull requests.
+name: Demo lab
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lab:
+    name: Demo lab · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Environment
+        run: |
+          . /etc/os-release && echo "OS: $PRETTY_NAME"
+          uname -mrv
+          docker version --format 'Docker Engine {{.Server.Version}}'
+      - name: WireGuard in the kernel
+        run: |
+          sudo ip link add amwgcheck type wireguard && sudo ip link del amwgcheck
+          lsmod | grep -w wireguard || echo "wireguard: built into the kernel"
+      - name: Run the lab (up, failover, restore, down)
+        env:
+          AMDEMO_PREFIX: am-ci
+        run: |
+          # The two images are built from the Debian and OpenWrt mirrors on every run. A busy mirror is not a
+          # result of the lab: only a failed image build is tried again, any failed check ends the job as it is.
+          set +e +o pipefail
+          fail=$'\033[31mFAIL\033[0m'
+          for attempt in 1 2 3; do
+            demo/anchormesh-demo test 2>&1 | tee lab.log
+            code=${PIPESTATUS[0]}
+            [ "$code" = 0 ] && exit 0
+            if [ "$attempt" = 3 ] || [ "$(grep -cF "$fail" lab.log)" != 1 ] || ! grep -qF "$fail image build" lab.log; then
+              exit "$code"
+            fi
+            echo "== only the image build failed (the mirrors or the registry were busy): a new attempt in 30 s"
+            sleep 30
+          done
+      - name: Nothing of the lab is left
+        if: always()
+        run: |
+          docker ps -a --format '{{.Names}}' | grep '^am-ci-' && exit 1
+          docker network ls --format '{{.Name}}' | grep '^am-ci-' && exit 1
+          echo "containers and networks of the lab: none"

@@ -1,5 +1,7 @@
 # AnchorMesh
 
+[![Checks](https://github.com/egorchenkov/anchormesh/actions/workflows/ci.yml/badge.svg)](https://github.com/egorchenkov/anchormesh/actions/workflows/ci.yml)
+
 **Self-hosted WireGuard site-to-site networking with automatic failover for Linux and OpenWrt.**
 
 Connect two LANs through servers you control, called *anchors*. WireGuard carries the traffic.

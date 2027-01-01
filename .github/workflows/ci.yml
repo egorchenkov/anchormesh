@@ -1,0 +1,57 @@
+# Automatic checks on every pull request and every change of main. They need only a clean virtual
+# machine with Git and Python 3: the tests run offline, without root, Docker or network namespaces.
+# The other tests in tests/ need a disposable VM or the container lab (demo.yml).
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-tests:
+    name: Offline tests · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Offline tests
+        run: |
+          export ANCHOR_SITE=
+          python3 --version
+          uname -m
+          for t in quick-start-links-test anchor-babel-check-test babel-host-ifs-test babeld-log-test \
+                   carrier-wrap-test direct-wg-test join-carrier-test path-window-test peer-links-test \
+                   plugins-test site-fw4-test site-handoff-test; do
+            echo "== tests/$t.py"
+            python3 "tests/$t.py" || exit $?
+          done
+      - name: Examples in the link check
+        run: python3 -m doctest tests/quick-start-links-test.py
+      - name: Whitespace errors in the tree
+        run: git diff --check "$(git hash-object -t tree /dev/null)" HEAD
+
+  no-private-data:
+    name: No keys or routable addresses
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prove the signs on built-in samples
+        run: python3 .github/scripts/no-private-data.py --self-test
+      - name: Scan the tracked files
+        run: python3 .github/scripts/no-private-data.py
