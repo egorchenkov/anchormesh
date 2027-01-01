@@ -2,6 +2,7 @@
 """Check local file links through the quick starts, offline.
 
     python3 tests/quick-start-links-test.py
+    python3 -m doctest tests/quick-start-links-test.py
 """
 
 import re
@@ -15,7 +16,47 @@ GUIDES = {
     "README.en.md": "## Quick start",
     "README.ru.md": "## Быстрый старт",
 }
-LINK = re.compile(r"\]\((?:<([^>]+)>|([^\s)]+))(?:\s+\"[^\"]*\")?\)")
+# Opening and closing runs of backticks must have the same length.
+CODE_SPAN = re.compile(r"(?<![\\`])(`+)(?!`).*?(?<!`)\1(?!`)")
+LINK_START = re.compile(r"\]\((?:<([^>]+)>)?")
+LINK_END = re.compile(r'(?:\s+"[^"]*")?\)')
+
+
+def destinations(line):
+    """Find link destinations outside inline code on one line.
+
+    >>> list(destinations("Write `[Example](example.md)`. See [Guide](docs/Guide(v2).md)."))
+    ['docs/Guide(v2).md']
+    >>> list(destinations('``a ` [skip](fake.md)`` [`label`](a(b(c)).md#part "Title")'))
+    ['a(b(c)).md#part']
+    >>> list(destinations('[Guide](<docs/A guide(v2).md>) [Unclosed](file(v2)'))
+    ['docs/A guide(v2).md']
+    >>> list(destinations('[Guide](a.md "Example [inner](fake.md)") [Next](b.md)'))
+    ['a.md', 'b.md']
+    """
+    line = CODE_SPAN.sub(" ", line)
+    resume = 0
+    for match in LINK_START.finditer(line):
+        if match.start() < resume:  # Inside the previous link or its title.
+            continue
+        end = match.end()
+        if match[1] is None:  # Bare destinations can contain balanced parentheses.
+            depth = 0
+            while end < len(line):
+                char = line[end]
+                if char.isspace() or (char == ")" and depth == 0):
+                    break
+                if char == "(":
+                    depth += 1
+                elif char == ")":
+                    depth -= 1
+                end += 1
+            if depth:
+                continue
+        closing = LINK_END.match(line, end)
+        if closing:
+            resume = closing.end()
+            yield match[1] or line[match.end():end]
 
 
 def links(document, heading):
@@ -35,8 +76,8 @@ def links(document, heading):
             break
         if heading and line.startswith(heading):
             in_quick_start = True
-        for match in LINK.finditer(line):
-            url = urlsplit(match[1] or match[2])
+        for target in destinations(line):
+            url = urlsplit(target)
             if url.path and not url.scheme and not url.netloc:
                 yield number, unquote(url.path)
 
