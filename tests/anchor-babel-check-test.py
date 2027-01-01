@@ -4,8 +4,9 @@
 When a neighbour disappears, babeld keeps a withdrawn site prefix as
 "unreachable 192.168.82.0/24 proto babel metric 512"; an older parser took "unreachable" for the prefix, failed
 with ValueError and the standby check turned red because of another site. The test feeds a babeld dump and
-`ip route` output and checks the verdicts; control — the version before the fix (git HEAD~ or a file argument)
-fails on the unreachable line.
+`ip route` output and checks the verdicts; control — the version before the fix (the frozen copy
+tests/anchor-babel-before-route-types, or a file argument) passes on the normal kernel and fails on the unreachable
+line. Without a working old version the control fails, it is never skipped.
 Run: python3 tests/anchor-babel-check-test.py [old_anchor-babel]   (exit 0 — all PASS)."""
 import contextlib
 import importlib.machinery
@@ -13,7 +14,6 @@ import importlib.util
 import io
 import json
 import os
-import subprocess
 import sys
 import tempfile
 import types
@@ -117,22 +117,19 @@ DUMP = _d
 rc, o = run(m, NORMAL + CLUSTER)
 check("дамп без строк интерфейсов (старый babeld) — проверка строгая, как раньше", rc == 1 and "не из списка" in o, o)
 
-# контроль: версия до правки на строке unreachable не даёт «standby:» (так и молчал сторож 14:10)
-old = sys.argv[1] if len(sys.argv) > 1 else None
-tmp = None
-if not old:
-    # the version right before the route-type fix (commit 687f47a); later commits only moved texts
-    body = subprocess.run(["git", "-C", ROOT, "show", "687f47a~:node/anchor-babel"], capture_output=True, text=True)
-    tmp = tempfile.NamedTemporaryFile("w", suffix="-anchor-babel", delete=False)
-    tmp.write(body.stdout)
-    tmp.close()
-    old = tmp.name
-mo = load(old)
-check("контроль: старая версия без ROUTE_TYPES", not hasattr(mo, "ROUTE_TYPES"))
-rc, o = run(mo, HELD)
-check("контроль: старая версия на unreachable валит проверку", rc != 0 and not o.startswith("standby:"), o)
-if tmp:
-    os.unlink(tmp.name)
+# контроль: версия до правки на строке unreachable не даёт «standby:» (так и молчал сторож 14:10). Версия до правки —
+# замороженная копия tests/anchor-babel-before-route-types (аргумент командной строки подменяет её). Коммит до правки
+# брали из истории git; в опубликованном репозитории истории с ним нет, `git show` давал пустой файл, и пустой
+# «старый» модуль проходил обе проверки вхолостую. Теперь файла нет или он не работает — контроль провален.
+old = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "tests", "anchor-babel-before-route-types")
+check("контроль: файл старой версии на месте", os.path.isfile(old), old)
+if os.path.isfile(old):
+    mo = load(old)
+    check("контроль: старая версия без ROUTE_TYPES", not hasattr(mo, "ROUTE_TYPES"))
+    rc, o = run(mo, NORMAL)
+    check("контроль: старая версия на штатном ядре даёт «standby:» (она работоспособна)", rc == 0 and o.startswith("standby:"), o)
+    rc, o = run(mo, HELD)
+    check("контроль: старая версия на unreachable валит проверку", rc != 0 and not o.startswith("standby:"), o)
 os.unlink(_msgs.name)
 
 print(f"итог: {ok}/{ok + fail}")

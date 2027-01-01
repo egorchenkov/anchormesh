@@ -46,6 +46,30 @@ The script polls the two sites in sequence. Route detection times, the longest i
 between ping replies and downtime experienced by an application are different measurements.
 This lab measures the first two.
 
+## Tested environments
+
+So far the lab has only run on the disposable virtual machines that GitHub provides to the
+Actions of this repository ([Demo lab](../.github/workflows/demo.yml)), a new machine for every
+run: Ubuntu 24.04.5 LTS, kernel `7.0.0-1020-azure` (a few runs on `7.0.0-1018-aws`), Docker Engine
+28.0.4, WireGuard in the kernel,
+on `ubuntu-24.04-arm` (aarch64) and `ubuntu-24.04` (x86-64).
+
+- The full `test` passed 11 of 14 runs. In 2 runs the OpenWrt image did not build because
+  `downloads.openwrt.org` cut the download (the script now repeats the package commands inside
+  the build); in 1 run a site stayed on the second anchor for longer than the 40 s the lab waits.
+- The `up` phase alone was repeated 335 more times. Both sites were routed through `anchor-1`
+  9–26 s after they joined (19 s in a typical run). In 3 of the 335 runs one site stayed on
+  `anchor-2` for a minute or more: Babel's estimate of the round-trip time of the new tunnel
+  started far too high on the busy machine, which makes `anchor-1` the more expensive anchor
+  until the estimate settles. The lab counts such a run as a failure; run it again.
+- Why it takes 9–26 s. The tunnel to the second anchor comes up about 6 s after the first one.
+  A site that has learned the route through `anchor-2` changes to the better route only when
+  the smoothed metric of Babel has settled, which is about 10 s with the half-life of 1 s the
+  agent configures.
+- Not tried yet: another distribution, Podman or rootless Docker, a kernel without WireGuard,
+  a real OpenWrt router as a site. A report from such a machine is still wanted in
+  [#2](https://github.com/egorchenkov/anchormesh/issues/2).
+
 ## Демо на одной машине
 
 [Требования и клонирование](../README.ru.md). На отдельной тестовой Linux-ВМ выберите свободный
@@ -57,6 +81,14 @@ This lab measures the first two.
 `anchor-1` обе площадки должны выбрать `anchor-2`. После восстановления первой опоры Babel
 снова предпочтёт её. Время обнаружения маршрута и интервал между ответами ping
 измеряются отдельно. Время простоя приложения этот опыт не показывает.
+
+Лаборатория пока проверена только на одноразовых виртуальных машинах GitHub для Actions этого
+репозитория: Ubuntu 24.04.5 LTS, Docker Engine 28.0.4, ядро с WireGuard, arm64 и x86-64. Полный
+`test` прошёл 11 раз из 14, подъём (`up`) повторён ещё 335 раз: обе площадки получают маршрут
+через `anchor-1` через 9–26 с после подключения. Другие дистрибутивы, Podman, rootless Docker и
+настоящий роутер OpenWrt ещё не проверялись — отчёт о такой машине нужен в
+[задаче №2](https://github.com/egorchenkov/anchormesh/issues/2). Подробности — в разделе
+«Tested environments» выше.
 
 Признаки успеха — `== result: PASS` и код возврата 0. Если прервали тест, выполните
 `demo/anchormesh-demo down` в той же оболочке с тем же префиксом. Образы останутся в кеше.

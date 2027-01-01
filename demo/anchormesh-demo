@@ -63,11 +63,25 @@ wait_filter() {   # wait_filter <site> <seconds>: the site filter applied and co
     return 1
 }
 
+build() {   # build <image> (Dockerfile on stdin): the last lines of the build are shown only when it fails
+    local img=$1 log
+    log=$(mktemp "${TMPDIR:-/tmp}/anchormesh-demo-build.XXXXXX") || return 1
+    if ! dk build -q -t "$img" - >"$log" 2>&1; then
+        tail -n 12 "$log" | sed 's/^/  | /'
+        rm -f "$log"
+        return 1
+    fi
+    rm -f "$log"
+}
+
 images() {
-    dk image inspect "$IMG_L" >/dev/null 2>&1 || printf 'FROM debian:trixie\nRUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 wireguard-tools iproute2 iputils-ping nftables babeld && rm -rf /var/lib/apt/lists/*\n' \
-        | dk build -q -t "$IMG_L" - >/dev/null || return 1
-    dk image inspect "$IMG_W" >/dev/null 2>&1 || printf 'FROM %s\nRUN mkdir -p /var/lock /var/run && apk update && apk add python3-light python3-urllib python3-email python3-logging python3-codecs wireguard-tools ip-full babeld\n' "$OWRT" \
-        | dk build -q -t "$IMG_W" - >/dev/null || return 1
+    # The two images are built from the Debian and OpenWrt mirrors once per machine. A busy mirror that cuts a
+    # download is common (seen on about a third of the builds in a public cloud): inside each build the package
+    # commands are repeated up to 6 times, a failed attempt keeps what it already installed.
+    dk image inspect "$IMG_L" >/dev/null 2>&1 || printf 'FROM debian:trixie\nRUN n=0; until apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends -o Acquire::Retries=5 python3 wireguard-tools iproute2 iputils-ping nftables babeld; do n=$((n + 1)); [ "$n" -lt 6 ] || exit 1; sleep $((n * 10)); done; rm -rf /var/lib/apt/lists/*\n' \
+        | build "$IMG_L" || return 1
+    dk image inspect "$IMG_W" >/dev/null 2>&1 || printf 'FROM %s\nRUN mkdir -p /var/lock /var/run && n=0; until apk update && apk add python3-light python3-urllib python3-email python3-logging python3-codecs wireguard-tools ip-full babeld; do n=$((n + 1)); [ "$n" -lt 6 ] || exit 1; sleep $((n * 10)); done\n' "$OWRT" \
+        | build "$IMG_W" || return 1
 }
 
 node() {   # node <name> <image> <network> <ip> [<network> <ip>]

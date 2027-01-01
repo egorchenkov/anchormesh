@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+# A frozen copy of node/anchor-babel as it was before the route-type fix: the standby check took a route type
+# (unreachable, blackhole, ...) for the prefix. It is the control of tests/anchor-babel-check-test.py — a fixture,
+# not a program to run.
+"""anchor-babel — дамп и проверка Babel по несущей (local-port babeld, только чтение, ::1).
+
+    anchor-babel dump [--port 33123]    соседи и маршруты (строки babeld: neighbour / route / xroute)
+    anchor-babel check [--port 33123]   режим наблюдения: babeld отвечает и ни одного маршрута proto babel
+                                        в ядре (IPv4 и IPv6); печатает число соседей и маршрутов
+    anchor-babel check --standby PRIO --allow P1,P2,...
+                                        режим standby: babeld отвечает, каждый маршрут proto babel в ядре — из
+                                        списка --allow (префикс ровно такой) и с метрикой >= PRIO (резерв), без default
+Код 0 — ok, 1 — провал (babeld молчит или маршрут поставлен в ядро / не тот маршрут).
+"""
+import ipaddress
+import socket
+import subprocess
+import sys
+
+
+def dump(port):
+    s = socket.create_connection(("::1", port), timeout=5)
+    s.settimeout(5)
+    buf = b""
+
+    def until_ok():
+        nonlocal buf
+        while True:
+            lines = buf.split(b"\n")
+            for i, ln in enumerate(lines[:-1]):
+                if ln in (b"ok", b"bad", b"no"):
+                    out, buf = lines[:i], b"\n".join(lines[i + 1:])
+                    return [x.decode() for x in out]
+            d = s.recv(65536)
+            if not d:
+                raise OSError("babeld закрыл соединение")
+            buf += d
+    until_ok()                       # приветствие BABEL 1.0 … ok
+    s.sendall(b"dump\n")
+    rows = until_ok()
+    s.sendall(b"quit\n")
+    s.close()
+    return rows
+
+
+def main(argv):
+    cmd = argv[1] if len(argv) > 1 else "dump"
+    port = int(argv[argv.index("--port") + 1]) if "--port" in argv else 33123
+    try:
+        rows = dump(port)
+    except OSError as ex:
+        print(f"babeld не отвечает на ::1:{port}: {ex}")
+        return 1
+    if cmd == "dump":
+        print("\n".join(rows))
+        return 0
+    neigh = [r for r in rows if r.startswith("add neighbour")]
+    routes = [r for r in rows if r.startswith("add route")]
+    inst = [r for r in routes if " installed yes" in r]
+    kern = []
+    for fam in ("-4", "-6"):
+        out = subprocess.run(["ip", fam, "route", "show", "table", "all", "proto", "42"],
+                             capture_output=True, text=True).stdout.strip()
+        kern += [x for x in out.splitlines() if x]
+    if "--standby" in argv:
+        prio = int(argv[argv.index("--standby") + 1])
+        allow = {str(ipaddress.ip_network(a)) for a in argv[argv.index("--allow") + 1].split(",") if a}
+        bad = []
+        for r in kern:
+            w = r.split()
+            pfx = w[0]
+            if pfx == "default" or str(ipaddress.ip_network(pfx if "/" in pfx else
+                                                              pfx + ("/128" if ":" in pfx else "/32"))) not in allow:
+                bad.append(f"не из списка: {r}")
+            elif int(w[w.index("metric") + 1]) < prio if "metric" in w else True:
+                bad.append(f"метрика < {prio}: {r}")
+        if bad:
+            print("standby нарушен: " + "; ".join(bad))
+            return 1
+        print(f"standby: соседей {len(neigh)}, маршрутов {len(routes)}, в ядре {len(kern)} (все из списка, метрика >= {prio})")
+        return 0
+    if inst or kern:
+        print(f"Babel ставит маршруты: в дампе installed yes {len(inst)}, в ядре proto babel {len(kern)}")
+        return 1
+    print(f"наблюдение: соседей {len(neigh)}, маршрутов {len(routes)}, в ядре 0")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

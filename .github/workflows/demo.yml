@@ -40,8 +40,9 @@ jobs:
         env:
           AMDEMO_PREFIX: am-ci
         run: |
-          # The two images are built from the Debian and OpenWrt mirrors on every run. A busy mirror is not a
-          # result of the lab: only a failed image build is tried again, any failed check ends the job as it is.
+          # The two images are built from the Debian and OpenWrt mirrors on every run; inside a build the package
+          # commands are repeated when a mirror cuts a download. A busy mirror is still not a result of the lab:
+          # only a failed image build is tried again, any failed check ends the job as it is.
           set +e +o pipefail
           fail=$'\033[31mFAIL\033[0m'
           for attempt in 1 2 3; do
